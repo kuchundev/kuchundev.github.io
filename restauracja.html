@@ -1,189 +1,385 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bistro Szparka — kuchnia sezonowa, menu online | Warszawa</title>
-<meta name="description" content="Bistro Szparka: sezonowa kuchnia polska, lunch dnia, menu online z alergenami, rezerwacja stolika i zamówienia na wynos. Warszawa.">
-<meta name="theme-color" content="#1f2a24">
+<title>Bistro Szparka — pierogi, zupy, chleb z pieca | Warszawa Ochota</title>
+<meta name="description" content="Bistro Szparka na Ochocie: pierogi lepione rano, żurek na własnym zakwasie, chleb z pieca. Lunch dnia pn–pt 12–16. Menu z alergenami i rezerwacja stolika online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5efe4;--card:#fffaf1;--ink:#1f2a24;--mute:#6b6a5e;--line:#e3d8c4;--acc:#c4552d;--green:#2f4a3a;--max:1100px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+:root{
+  --paper:#f4efe6; --paper-2:#ebe3d5; --ink:#1c1a17; --ink-2:#4a443c; --line:#d3c8b5;
+  --red:#c63a1c; --red-dark:#a32e14; --green:#1f3d2b; --green-ink:#f1ead9;
+  --cond:'Archivo','Arial Narrow',sans-serif; --serif:'Newsreader',Georgia,serif;
+  --max:1240px; --pad:clamp(18px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:700;text-decoration:none;border-radius:999px;padding:.85em 1.3em;border:2px solid var(--ink)}
-.btn-acc{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn-line{background:transparent}
-header{position:sticky;top:0;z-index:20;background:rgba(245,239,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-size:1.45rem;text-decoration:none}
-.logo b{color:var(--acc);font-weight:400}
-.nav ul{display:flex;gap:1.5em;list-style:none}
-.nav ul a{text-decoration:none;color:var(--mute);font-weight:600;font-size:.95rem}
-.nav .btn{padding:.55em 1em;font-size:.9rem}
-@media (max-width:760px){.nav ul{display:none}}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 64px}
-.hero h1{font-size:clamp(2.6rem,6.5vw,4.8rem);line-height:1.02;font-weight:400}
-.hero h1 i{color:var(--acc)}
-.hero p{color:var(--mute);font-size:1.1rem;max-width:48ch;margin:18px 0 26px}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
-.open{display:inline-flex;align-items:center;gap:.5em;font-size:.9rem;font-weight:600;color:var(--green);margin-bottom:14px}
-.dot{width:9px;height:9px;border-radius:50%;background:#3c9a5f;box-shadow:0 0 0 4px rgba(60,154,95,.18)}
-.plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fffaf1 0 47%,#efe5d3 47.5% 52%,#fffaf1 52.5% 100%);position:relative;box-shadow:0 30px 60px rgba(47,74,58,.18)}
-.plate::before{content:"";position:absolute;inset:24%;border-radius:50%;background:radial-gradient(circle at 38% 40%,#e9b04a 0 14%,transparent 15%),radial-gradient(circle at 62% 58%,#c4552d 0 13%,transparent 14%),radial-gradient(circle at 45% 66%,#5f8a4c 0 11%,transparent 12%),radial-gradient(circle at 64% 34%,#7da35f 0 9%,transparent 10%),radial-gradient(circle at 50% 50%,#f3e6cf 0 60%,transparent 61%)}
-.plate .tag{position:absolute;right:2%;bottom:10%;background:var(--green);color:#fff;border-radius:14px;padding:10px 14px;font-size:.88rem}
-.plate .tag b{display:block;font-size:1.05rem}
-@media (max-width:860px){.hero{grid-template-columns:1fr}.plate{width:100%;max-width:320px;margin:0 auto}}
-.lunch{background:var(--green);color:#f5efe4;border-radius:22px;padding:26px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin-bottom:70px}
-.lunch .k{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.lunch h2{font-size:1.5rem;font-weight:400}
-.lunch .pr{font-size:1.8rem;font-weight:700}
-@media (max-width:640px){.lunch{grid-template-columns:1fr}}
-section{padding:0 0 80px}
-.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
-h2.t{font-size:clamp(2rem,4.5vw,3rem);font-weight:400;margin:.2em 0 .5em}
-.chips{position:sticky;top:64px;z-index:10;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;text-decoration:none;font-weight:600;font-size:.92rem;border:1.5px solid var(--line);border-radius:999px;padding:.45em 1em;background:var(--card)}
-.chips a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cat{padding-top:26px}
-.cat h3{font-size:1.5rem;font-weight:400;margin-bottom:6px}
-.dish{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:16px 0;border-bottom:1px dashed var(--line)}
-.dish h4{font-size:1.05rem}
-.dish h4 span{font-size:.72rem;font-weight:700;color:var(--green);border:1px solid var(--green);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:2px}
-.dish p{grid-column:1;color:var(--mute);font-size:.93rem}
-.dish .al{grid-column:1;font-size:.78rem;color:var(--mute)}
-.dish .pr{grid-row:1/4;grid-column:2;font-weight:700;align-self:start;font-size:1.05rem}
-.legend{font-size:.82rem;color:var(--mute);margin-top:14px}
-.qr{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
-.qr .code{background:#fff;border-radius:14px;padding:10px;border:1px solid var(--line)}
-.qr h3{font-size:1.6rem;font-weight:400}
-.qr p{color:var(--mute);margin-top:6px}
-.qr ul{margin:12px 0 0 18px;color:var(--mute);font-size:.95rem}
-@media (max-width:640px){.qr{grid-template-columns:1fr}.qr .code{max-width:200px}}
-.res{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
-form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.f{display:flex;flex-direction:column;gap:5px;min-width:0}
-.f label{font-size:.83rem;font-weight:600;color:var(--mute)}
-.f input,.f select{font:inherit;width:100%;min-width:0;padding:.75em .85em;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-.f input:focus,.f select:focus{outline:2px solid var(--acc);outline-offset:1px}
-.ok{display:none;padding:12px;border-radius:12px;background:#e4efe6;color:var(--green);font-weight:600}
-.info{list-style:none;margin-top:16px}
-.info li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line)}
-@media (max-width:820px){.res{grid-template-columns:1fr}}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:.85rem}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer em{font-style:normal;color:var(--acc)}
-.callbar{display:none}
-@media (max-width:640px){.callbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;gap:8px;z-index:30}.callbar .btn{flex:1;box-shadow:0 10px 26px rgba(0,0,0,.25)}body{padding-bottom:74px}}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.cond{font-family:var(--cond);font-stretch:62%;text-transform:uppercase;letter-spacing:.01em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:50}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* top strip */
+.strip{background:var(--ink);color:#efe7d8;font:500 14px/1.2 var(--cond);letter-spacing:.02em}
+.strip .wrap{display:flex;gap:22px;align-items:center;min-height:36px;flex-wrap:wrap}
+.strip b{color:#fff;font-weight:700}
+.strip .dot{width:8px;height:8px;border-radius:50%;background:#7fc47a;display:inline-block;margin-right:7px}
+.strip a{text-decoration:none}
+.strip .push{margin-left:auto}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+header.top .wrap{display:flex;align-items:center;gap:28px;min-height:66px}
+.logo{font:900 34px/1 var(--cond);font-stretch:62%;text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
+.logo small{font:italic 400 16px/1 var(--serif);text-transform:none;letter-spacing:0;margin-left:6px;color:var(--ink-2)}
+nav.main{display:flex;gap:24px;margin-left:auto;font:600 16px/1 var(--cond);font-stretch:85%;text-transform:uppercase;letter-spacing:.04em}
+nav.main a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:hover{border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;font:800 17px/1 var(--cond);font-stretch:80%;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:15px 22px;border:0;cursor:pointer}
+.btn:hover{background:var(--red-dark)}
+.btn.ink{background:var(--ink)}
+.btn.ink:hover{background:#000}
+.link{font:600 17px/1 var(--cond);font-stretch:85%;text-transform:uppercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;border-bottom:2px solid var(--ink)}
+.hero-text{padding:clamp(28px,5vw,64px) var(--pad) clamp(28px,4vw,48px) max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+.hero h1{margin:0;font:900 clamp(58px,9.4vw,138px)/.84 var(--cond);font-stretch:62%;text-transform:uppercase;letter-spacing:-.005em}
+.hero h1 span{display:block}
+.hero h1 .r{color:var(--red)}
+.hero p.lead{max-width:30em;margin:26px 0 30px;font-size:21px;color:var(--ink-2)}
+.hero .actions{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.hero figure{margin:0;position:relative;border-left:2px solid var(--ink);min-height:420px}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:10px 14px;font:italic 400 16px/1.3 var(--serif);border-top:2px solid var(--ink);border-right:2px solid var(--ink)}
+
+/* info row */
+.info{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.info div{padding:18px var(--pad);border-right:1px solid var(--line)}
+.info div:last-child{border-right:0}
+.info dt{font:700 13px/1 var(--cond);font-stretch:85%;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
+.info dd{margin:0;font-size:19px}
+
+/* kitchen collage */
+.kitchen{padding:clamp(48px,7vw,96px) 0}
+.kitchen .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.kitchen h2,.sec-title{margin:0 0 6px;font:900 clamp(40px,5.4vw,72px)/.9 var(--cond);font-stretch:62%;text-transform:uppercase}
+.kitchen .intro p{max-width:28em;color:var(--ink-2)}
+.ph{margin:0}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph figcaption{font:italic 400 17px/1.35 var(--serif);margin-top:10px;color:var(--ink-2)}
+.ph figcaption b{font:700 14px/1 var(--cond);font-stretch:85%;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);font-style:normal;display:block;margin-bottom:4px}
+.k-big{grid-row:span 2}
+.k-big img{aspect-ratio:4/5}
+.k-small img{aspect-ratio:3/2}
+.k-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.k-pair img{aspect-ratio:1/1}
+
+/* lunch */
+.lunch{background:var(--green);color:var(--green-ink)}
+.lunch .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(34px,5vw,56px);padding-bottom:clamp(34px,5vw,56px)}
+.lunch h2{margin:0;font:900 clamp(46px,6vw,84px)/.86 var(--cond);font-stretch:62%;text-transform:uppercase}
+.lunch h2 small{display:block;font:italic 400 22px/1.2 var(--serif);text-transform:none;margin-top:10px;color:#cfd8c9}
+.lunch ul{list-style:none;margin:0;padding:0;font-size:22px;line-height:1.35}
+.lunch li+li{margin-top:12px;padding-top:12px;border-top:1px solid rgba(241,234,217,.25)}
+.lunch li span{display:block;font:700 13px/1 var(--cond);font-stretch:85%;text-transform:uppercase;letter-spacing:.1em;color:#b9c7b1;margin-bottom:4px}
+.lunch .price{font:900 clamp(64px,9vw,120px)/.8 var(--cond);font-stretch:62%;text-align:right}
+.lunch .price small{display:block;font:500 15px/1.3 var(--cond);font-stretch:90%;letter-spacing:.04em;text-transform:uppercase;color:#b9c7b1;margin-top:10px}
+
+/* menu */
+.menu{padding:clamp(56px,8vw,104px) 0}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.menu-head p{margin:0;max-width:26em;color:var(--ink-2)}
+.menu-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.cats{position:sticky;top:96px;display:flex;flex-direction:column;gap:4px}
+.cats a{font:800 26px/1.15 var(--cond);font-stretch:62%;text-transform:uppercase;text-decoration:none;color:#9a8f7f;padding:2px 0}
+.cats a:hover,.cats a.on{color:var(--ink)}
+.cats a.on::before{content:"→ ";color:var(--red)}
+.cat{border-top:2px solid var(--ink);padding:20px 0 34px}
+.cat h3{margin:0 0 14px;font:900 30px/1 var(--cond);font-stretch:62%;text-transform:uppercase}
+.dishes{list-style:none;margin:0;padding:0}
+.dish{padding:14px 0;border-bottom:1px dashed var(--line)}
+.dish:last-child{border-bottom:0}
+.dish-row{display:flex;align-items:baseline;gap:10px}
+.dish h4{margin:0;font:700 21px/1.2 var(--cond);font-stretch:85%}
+.dish .tag{font:700 11px/1 var(--cond);font-stretch:100%;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;padding:3px 5px 2px;margin-left:8px;vertical-align:3px;color:#3f6b3a}
+.dish .dots{flex:1;border-bottom:2px dotted #b4a68f;transform:translateY(-5px);min-width:20px}
+.dish .pr{font:800 22px/1 var(--cond);font-stretch:85%;white-space:nowrap}
+.dish p{margin:4px 0 0;color:var(--ink-2);font-size:17px;max-width:40em}
+.dish .alg{font:600 13px/1 var(--cond);font-stretch:90%;letter-spacing:.04em;color:#7a6f5f;margin-left:6px;white-space:nowrap}
+.legend{font-size:16px;color:var(--ink-2);border-top:2px solid var(--ink);padding-top:14px}
+
+/* table QR */
+.qr{background:var(--paper-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.qr .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;padding-top:44px;padding-bottom:44px}
+.qr-card{background:#fff;padding:16px 16px 12px;border:2px solid var(--ink);width:210px;transform:rotate(-2deg);box-shadow:6px 6px 0 var(--ink)}
+.qr-card svg{width:100%;height:auto;display:block}
+.qr-card p{margin:8px 0 0;text-align:center;font:800 15px/1.1 var(--cond);font-stretch:70%;text-transform:uppercase;letter-spacing:.04em}
+.qr h2{margin:0 0 8px;font:900 clamp(36px,4.4vw,56px)/.9 var(--cond);font-stretch:62%;text-transform:uppercase}
+.qr p.t{margin:0;max-width:34em;color:var(--ink-2)}
+
+/* booking */
+.book{padding:clamp(56px,8vw,104px) 0}
+.book .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);align-items:start}
+.book figure{margin:0}
+.book figure img{aspect-ratio:4/5;object-fit:cover;object-position:50% 92%;width:100%}
+.book figcaption{font:italic 400 17px/1.4 var(--serif);color:var(--ink-2);margin-top:10px}
+.hours{width:100%;border-collapse:collapse;margin:22px 0 0;font-size:18px}
+.hours th{text-align:left;font-weight:400;padding:7px 0;border-bottom:1px solid var(--line)}
+.hours td{text-align:right;font:700 18px/1 var(--cond);font-stretch:85%;border-bottom:1px solid var(--line)}
+.hours tr.today th,.hours tr.today td{color:var(--red-dark)}
+form.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 18px;margin-top:22px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font:700 14px/1 var(--cond);font-stretch:85%;text-transform:uppercase;letter-spacing:.06em}
+.f input,.f select,.f textarea{width:100%;min-width:0;font:400 18px/1.3 var(--serif);color:var(--ink);background:#fbf8f2;border:2px solid var(--ink);border-radius:0;padding:12px 12px}
+.f textarea{min-height:90px;resize:vertical}
+.res .note{grid-column:1/-1;margin:0;font-size:16px;color:var(--ink-2)}
+.res .ok{grid-column:1/-1;margin:0;padding:14px 16px;background:var(--green);color:var(--green-ink);font-size:17px}
+
+footer{background:var(--ink);color:#d9d0bf;padding:44px 0 110px;font-size:16px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff;font-size:44px}
+footer p{margin:6px 0}
+footer a{color:#fff}
+
+.bar{display:none}
+
+@media (max-width:980px){
+  nav.main{display:none}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-text{padding-left:var(--pad)}
+  .hero figure{border-left:0;border-top:2px solid var(--ink);min-height:0;aspect-ratio:4/3}
+  .info{grid-template-columns:minmax(0,1fr)}
+  .info div{border-right:0;border-bottom:1px solid var(--line);padding:14px var(--pad)}
+  .info div:last-child{border-bottom:0}
+  .kitchen .wrap{grid-template-columns:minmax(0,1fr)}
+  .k-big{grid-row:auto}
+  .k-big img{aspect-ratio:4/3}
+  .lunch .wrap{grid-template-columns:minmax(0,1fr);gap:18px}
+  .lunch .price{text-align:left}
+  .menu-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .cats{position:sticky;top:66px;z-index:5;flex-direction:row;overflow-x:auto;background:var(--paper);gap:18px;padding:10px 0;margin:0 calc(var(--pad)*-1) 10px;padding-left:var(--pad);padding-right:var(--pad);border-bottom:1px solid var(--line);scrollbar-width:none}
+  .cats a{font-size:22px;white-space:nowrap}
+  .cats a.on::before{content:""}
+  .cats a.on{border-bottom:3px solid var(--red)}
+  .qr .wrap{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .book .wrap{grid-template-columns:minmax(0,1fr)}
+  .book figure img{aspect-ratio:3/2}
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:2px solid var(--ink);background:var(--paper)}
+  .bar a{display:flex;align-items:center;justify-content:center;min-height:56px;font:800 16px/1 var(--cond);font-stretch:80%;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border-right:2px solid var(--ink)}
+  .bar a:last-child{border-right:0;background:var(--red);color:#fff}
+}
+@media (max-width:560px){
+  body{font-size:18px}
+  .strip .push{margin-left:0}
+  .strip .wrap{gap:4px 16px;padding-top:8px;padding-bottom:8px}
+  header.top .btn{display:none}
+  .k-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .dish h4{font-size:19px}
+  form.res{grid-template-columns:minmax(0,1fr)}
+  .qr-card{width:180px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-  <nav class="wrap nav" aria-label="Nawigacja">
-    <a class="logo serif" href="#">Bistro <b>Szparka</b></a>
-    <ul><li><a href="#menu">Menu</a></li><li><a href="#qr">Menu na stolik</a></li><li><a href="#rezerwacja">Rezerwacja</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
-    <a class="btn btn-acc" href="#rezerwacja">Zarezerwuj</a>
+<a class="skip" href="#menu">Przejdź do menu</a>
+
+<div class="strip"><div class="wrap">
+  <span><i class="dot" aria-hidden="true"></i><b id="openToday">Otwarte dziś 12:00–22:00</b></span>
+  <span>ul. Przykładowa 3, Warszawa-Ochota</span>
+  <a class="push" href="tel:+48220000000">tel. 22 000 00 00</a>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Szparka<small>bistro</small></a>
+  <nav class="main" aria-label="Główna">
+    <a href="#lunch">Lunch</a><a href="#menu">Karta</a><a href="#stolik">Kod na stoliku</a><a href="#rezerwacja">Kontakt</a>
   </nav>
-</header>
-<main class="wrap">
-  <div class="hero">
+  <a class="btn" href="#rezerwacja">Rezerwacja</a>
+</div></header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-text">
+    <h1 id="h1"><span>Pierogi</span><span>lepione</span><span class="r">rano.</span></h1>
+    <p class="lead">Małe bistro na Ochocie. Żurek na własnym zakwasie, chleb z pieca i krótka karta, którą zmieniamy co miesiąc — zależnie od tego, co przywiozą z targu.</p>
+    <div class="actions">
+      <a class="btn" href="#menu">Zobacz kartę</a>
+      <a class="link" href="#rezerwacja">Zarezerwuj stolik</a>
+    </div>
+  </div>
+  <figure>
+    <img src="https://images.unsplash.com/photo-1788603378122-1c3708b1a26a?auto=format&fit=crop&w=1100&q=72"
+         srcset="https://images.unsplash.com/photo-1788603378122-1c3708b1a26a?auto=format&fit=crop&w=700&q=72 700w, https://images.unsplash.com/photo-1788603378122-1c3708b1a26a?auto=format&fit=crop&w=1100&q=72 1100w, https://images.unsplash.com/photo-1788603378122-1c3708b1a26a?auto=format&fit=crop&w=1600&q=72 1600w"
+         sizes="(max-width:980px) 100vw, 42vw" width="1100" height="1300" alt="Smażone pierogi z karmelizowaną cebulą i szczypiorkiem na białym talerzu">
+    <figcaption>Pierogi z kaszanką i jabłkiem — 36 zł</figcaption>
+  </figure>
+</section>
+
+<dl class="info">
+  <div><dt>Dziś</dt><dd id="todayLine">kuchnia do 21:30</dd></div>
+  <div><dt>Lunch</dt><dd>pn–pt 12–16, zupa + danie 39 zł</dd></div>
+  <div><dt>Na wynos</dt><dd>zamówienia telefonicznie, odbiór za 20 min</dd></div>
+</dl>
+
+<section class="kitchen" aria-labelledby="k-h">
+  <div class="wrap">
+    <figure class="ph k-big">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1764831257619-24aa3930e02d?auto=format&fit=crop&w=1000&q=70" width="1000" height="1250" alt="Surowe pierogi ułożone na drewnianych deskach">
+      <figcaption><b>9:00</b>Lepimy codziennie przed otwarciem. Kiedy się skończą — skończą się.</figcaption>
+    </figure>
+    <div class="intro">
+      <h2 id="k-h">Z kuchni, nie z mrożonki</h2>
+      <p>Robimy mało rzeczy i robimy je sami: ciasto na pierogi, zakwas na żurek, chleb, kompot. Mięso bierzemy od jednego dostawcy spod Grójca, warzywa — z targu na Ochocie.</p>
+    </div>
+    <div class="k-pair">
+      <figure class="ph">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1741796105489-33ea406ac1b7?auto=format&fit=crop&w=700&q=70" width="700" height="700" alt="Gęsta zupa warzywna z marchewką i natką pietruszki">
+        <figcaption><b>Zupy</b>Dwie dziennie, jedna zawsze wege.</figcaption>
+      </figure>
+      <figure class="ph">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1767065887348-6e76f3338c80?auto=format&fit=crop&w=700&q=70" width="700" height="700" alt="Przekrojony bochenek chleba na zakwasie trzymany w dłoniach">
+        <figcaption><b>Chleb</b>Kilka bochenków dziennie do kupienia na wynos.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="lunch" id="lunch" aria-labelledby="l-h">
+  <div class="wrap">
+    <h2 id="l-h">Lunch<br>dnia<small id="lunchDay">poniedziałek – piątek</small></h2>
+    <ul>
+      <li><span>Zupa</span>Krem z pieczonej dyni, prażone pestki</li>
+      <li><span>Danie</span>Pierogi z kaszanką i jabłkiem, smażona cebula</li>
+    </ul>
+    <p class="price">39 zł<small>12:00–16:00 · do wyczerpania</small></p>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="m-h">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2 class="sec-title" id="m-h">Karta · listopad</h2>
+      <p>Ceny w złotych. Przy każdym daniu numery alergenów — legenda na dole karty.</p>
+    </div>
+    <div class="menu-grid">
+      <nav class="cats" aria-label="Kategorie menu">
+        <a href="#przystawki" class="on">Przystawki</a><a href="#zupy">Zupy</a><a href="#glowne">Dania główne</a><a href="#desery">Desery</a><a href="#napoje">Napoje</a>
+      </nav>
+      <div>
+        <section class="cat" id="przystawki"><h3>Przystawki</h3><ul class="dishes">
+          <li class="dish"><div class="dish-row"><h4>Tatar z buraka<span class="tag">wege</span></h4><span class="dots"></span><span class="pr">29</span></div><p>Pieczony burak, kapary, marynowane żółtko, grzanka z chleba na zakwasie.<span class="alg" aria-label="Alergeny: gluten, jaja">1 · 3</span></p></li>
+          <li class="dish"><div class="dish-row"><h4>Śledź na trzy sposoby</h4><span class="dots"></span><span class="pr">32</span></div><p>W oleju lnianym, w śmietanie z jabłkiem i w occie z cebulką.<span class="alg" aria-label="Alergeny: ryby, mleko">4 · 7</span></p></li>
+          <li class="dish"><div class="dish-row"><h4>Chleb z pieca, masło ziołowe<span class="tag">wege</span></h4><span class="dots"></span><span class="pr">14</span></div><p>Podajemy na ciepło.<span class="alg" aria-label="Alergeny: gluten, mleko">1 · 7</span></p></li>
+        </ul></section>
+        <section class="cat" id="zupy"><h3>Zupy</h3><ul class="dishes">
+          <li class="dish"><div class="dish-row"><h4>Żurek na zakwasie</h4><span class="dots"></span><span class="pr">24</span></div><p>Biała kiełbasa, jajko, chrzan, ziemniaki.<span class="alg" aria-label="Alergeny: gluten, jaja, gorczyca">1 · 3 · 10</span></p></li>
+          <li class="dish"><div class="dish-row"><h4>Krem z pieczonej dyni<span class="tag">wegan</span></h4><span class="dots"></span><span class="pr">21</span></div><p>Imbir, prażone pestki, olej dyniowy.<span class="alg">bez alergenów z listy</span></p></li>
+        </ul></section>
+        <section class="cat" id="glowne"><h3>Dania główne</h3><ul class="dishes">
+          <li class="dish"><div class="dish-row"><h4>Pierogi z kaszanką i jabłkiem</h4><span class="dots"></span><span class="pr">36</span></div><p>Smażona cebula, majeranek, kwaśna śmietana.<span class="alg" aria-label="Alergeny: gluten, jaja, mleko">1 · 3 · 7</span></p></li>
+          <li class="dish"><div class="dish-row"><h4>Policzki wołowe w piwie</h4><span class="dots"></span><span class="pr">59</span></div><p>Puree z pieczonego selera, modra kapusta, sos z jałowcem.<span class="alg" aria-label="Alergeny: gluten, mleko, seler">1 · 7 · 9</span></p></li>
+          <li class="dish"><div class="dish-row"><h4>Sandacz z masłem szałwiowym</h4><span class="dots"></span><span class="pr">64</span></div><p>Pęczak z grzybami, pieczona marchew.<span class="alg" aria-label="Alergeny: gluten, ryby, mleko">1 · 4 · 7</span></p></li>
+          <li class="dish"><div class="dish-row"><h4>Placki z cukinii<span class="tag">wege</span></h4><span class="dots"></span><span class="pr">34</span></div><p>Tzatziki z koperkiem, sałatka z pomidorów.<span class="alg" aria-label="Alergeny: gluten, jaja, mleko">1 · 3 · 7</span></p></li>
+        </ul></section>
+        <section class="cat" id="desery"><h3>Desery</h3><ul class="dishes">
+          <li class="dish"><div class="dish-row"><h4>Sernik baskijski</h4><span class="dots"></span><span class="pr">22</span></div><p>Konfitura z wiśni.<span class="alg" aria-label="Alergeny: gluten, jaja, mleko">1 · 3 · 7</span></p></li>
+          <li class="dish"><div class="dish-row"><h4>Szarlotka na ciepło</h4><span class="dots"></span><span class="pr">21</span></div><p>Lody waniliowe, kruszonka.<span class="alg" aria-label="Alergeny: gluten, jaja, mleko">1 · 3 · 7</span></p></li>
+        </ul></section>
+        <section class="cat" id="napoje"><h3>Napoje</h3><ul class="dishes">
+          <li class="dish"><div class="dish-row"><h4>Kompot domowy, dzbanek 1 l</h4><span class="dots"></span><span class="pr">18</span></div><p>Z owoców, które akurat mamy.</p></li>
+          <li class="dish"><div class="dish-row"><h4>Lemoniada z pigwy</h4><span class="dots"></span><span class="pr">16</span></div><p>Rozmaryn, miód.</p></li>
+        </ul></section>
+        <p class="legend">Alergeny: 1 gluten · 3 jaja · 4 ryby · 7 mleko · 9 seler · 10 gorczyca. Pełną listę składników poda obsługa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="qr" id="stolik" aria-labelledby="q-h">
+  <div class="wrap">
+    <div class="qr-card"><svg viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="Kod QR do menu"><rect width="35" height="35" fill="#fff"/><path fill="#1f2a24" d="M1 1h7v1h-7zM10 1h1v1h-1zM17 1h1v1h-1zM19 1h4v1h-4zM24 1h1v1h-1zM27 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h2v1h-2zM13 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM27 2h1v1h-1zM33 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h2v1h-2zM13 3h1v1h-1zM15 3h1v1h-1zM21 3h3v1h-3zM27 3h1v1h-1zM29 3h3v1h-3zM33 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h2v1h-2zM12 4h2v1h-2zM16 4h1v1h-1zM19 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM29 4h3v1h-3zM33 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h4v1h-4zM21 5h1v1h-1zM24 5h2v1h-2zM27 5h1v1h-1zM29 5h3v1h-3zM33 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h2v1h-2zM15 6h1v1h-1zM19 6h2v1h-2zM23 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h7v1h-7zM9 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h4v1h-4zM1 9h1v1h-1zM3 9h5v1h-5zM10 9h1v1h-1zM13 9h3v1h-3zM17 9h2v1h-2zM20 9h2v1h-2zM23 9h2v1h-2zM27 9h5v1h-5zM3 10h2v1h-2zM6 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h2v1h-2zM17 10h2v1h-2zM20 10h2v1h-2zM24 10h1v1h-1zM27 10h2v1h-2zM30 10h4v1h-4zM1 11h2v1h-2zM5 11h3v1h-3zM9 11h2v1h-2zM13 11h6v1h-6zM21 11h3v1h-3zM25 11h1v1h-1zM29 11h1v1h-1zM31 11h2v1h-2zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h3v1h-3zM14 12h1v1h-1zM17 12h3v1h-3zM22 12h2v1h-2zM25 12h2v1h-2zM29 12h4v1h-4zM1 13h2v1h-2zM4 13h2v1h-2zM7 13h1v1h-1zM9 13h3v1h-3zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h2v1h-2zM23 13h3v1h-3zM28 13h3v1h-3zM1 14h3v1h-3zM5 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM30 14h4v1h-4zM1 15h1v1h-1zM3 15h5v1h-5zM9 15h1v1h-1zM13 15h2v1h-2zM16 15h2v1h-2zM21 15h3v1h-3zM26 15h7v1h-7zM1 16h3v1h-3zM6 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM15 16h2v1h-2zM22 16h1v1h-1zM26 16h6v1h-6zM1 17h1v1h-1zM3 17h3v1h-3zM7 17h1v1h-1zM9 17h1v1h-1zM14 17h3v1h-3zM18 17h1v1h-1zM23 17h4v1h-4zM28 17h3v1h-3zM33 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM13 18h1v1h-1zM19 18h4v1h-4zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM33 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h3v1h-3zM9 19h4v1h-4zM14 19h4v1h-4zM19 19h1v1h-1zM21 19h3v1h-3zM26 19h4v1h-4zM31 19h2v1h-2zM4 20h2v1h-2zM8 20h4v1h-4zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h6v1h-6zM27 20h5v1h-5zM2 21h2v1h-2zM5 21h3v1h-3zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM19 21h1v1h-1zM23 21h1v1h-1zM25 21h2v1h-2zM28 21h3v1h-3zM32 21h1v1h-1zM1 22h3v1h-3zM5 22h1v1h-1zM8 22h5v1h-5zM16 22h2v1h-2zM21 22h2v1h-2zM24 22h1v1h-1zM27 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM1 23h1v1h-1zM3 23h2v1h-2zM7 23h1v1h-1zM9 23h3v1h-3zM15 23h1v1h-1zM18 23h3v1h-3zM22 23h2v1h-2zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM32 23h1v1h-1zM1 24h1v1h-1zM3 24h2v1h-2zM6 24h1v1h-1zM9 24h5v1h-5zM17 24h1v1h-1zM19 24h5v1h-5zM26 24h3v1h-3zM30 24h3v1h-3zM1 25h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM11 25h2v1h-2zM15 25h1v1h-1zM18 25h3v1h-3zM23 25h1v1h-1zM25 25h5v1h-5zM9 26h1v1h-1zM13 26h3v1h-3zM17 26h5v1h-5zM23 26h1v1h-1zM25 26h1v1h-1zM29 26h1v1h-1zM31 26h3v1h-3zM1 27h7v1h-7zM10 27h2v1h-2zM13 27h1v1h-1zM16 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h1v1h-1zM31 27h2v1h-2zM1 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM12 28h2v1h-2zM16 28h1v1h-1zM18 28h5v1h-5zM24 28h2v1h-2zM29 28h5v1h-5zM1 29h1v1h-1zM3 29h3v1h-3zM7 29h1v1h-1zM9 29h1v1h-1zM13 29h2v1h-2zM17 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h6v1h-6zM1 30h1v1h-1zM3 30h3v1h-3zM7 30h1v1h-1zM9 30h1v1h-1zM13 30h1v1h-1zM15 30h2v1h-2zM18 30h2v1h-2zM22 30h5v1h-5zM29 30h1v1h-1zM31 30h3v1h-3zM1 31h1v1h-1zM3 31h3v1h-3zM7 31h1v1h-1zM9 31h4v1h-4zM15 31h4v1h-4zM21 31h1v1h-1zM23 31h6v1h-6zM30 31h2v1h-2zM1 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM21 32h2v1h-2zM24 32h1v1h-1zM27 32h1v1h-1zM29 32h3v1h-3zM1 33h7v1h-7zM9 33h2v1h-2zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM24 33h2v1h-2zM28 33h1v1h-1zM32 33h1v1h-1z"/></svg><p>Karta · Szparka</p></div>
     <div>
-      <div class="open" id="open"><span class="dot"></span><span>Otwarte dziś 12:00–22:00</span></div>
-      <h1 class="serif">Kuchnia z tego, co <i>akurat rośnie</i>.</h1>
-      <p>Sezonowe polskie jedzenie, chleb z własnego pieca i krótka karta, która zmienia się co miesiąc. Lunch dnia od poniedziałku do piątku.</p>
-      <div class="cta"><a class="btn btn-acc" href="#menu">Zobacz menu</a><a class="btn btn-line" href="tel:+48220000000">Zamów na wynos</a></div>
+      <h2 id="q-h">Na każdym stoliku jest kod</h2>
+      <p class="t">Prowadzi do tej karty — zawsze z dzisiejszymi cenami i alergenami. Jeśli coś się skończyło w kuchni, znika z karty, zanim zdążysz to zamówić.</p>
     </div>
-    <div class="plate" role="img" aria-label="Ilustracja dania"><div class="tag"><b>Lunch dnia</b>zupa + danie · 39 zł</div></div>
   </div>
+</section>
 
-  <div class="lunch">
-    <div><div class="k">Lunch dnia · pn–pt 12–16</div></div>
-    <div><h2 class="serif">Krem z pieczonej dyni + pierogi z kaszanką i jabłkiem</h2></div>
-    <div class="pr">39 zł</div>
-  </div>
-
-  <section id="menu">
-    <div class="kicker">Karta · listopad</div>
-    <h2 class="t serif">Menu</h2>
-    <nav class="chips" aria-label="Kategorie menu">
-      <a href="#przystawki" class="on">Przystawki</a><a href="#zupy">Zupy</a><a href="#glowne">Dania główne</a><a href="#desery">Desery</a><a href="#napoje">Napoje</a>
-    </nav>
-    <div class="cat" id="przystawki"><h3 class="serif">Przystawki</h3>
-      <div class="dish"><h4>Tatar z buraka <span>WEGE</span></h4><p>Pieczony burak, kapary, żółtko marynowane, grzanka z chleba na zakwasie.</p><div class="al">Alergeny: 1, 3</div><div class="pr">29 zł</div></div>
-      <div class="dish"><h4>Śledź w trzech odsłonach</h4><p>W oleju lnianym, w śmietanie z jabłkiem i w occie z cebulką.</p><div class="al">Alergeny: 4, 7</div><div class="pr">32 zł</div></div>
-      <div class="dish"><h4>Chleb z pieca i masło ziołowe <span>WEGE</span></h4><p>Pieczony każdego ranka, podawany na ciepło.</p><div class="al">Alergeny: 1, 7</div><div class="pr">14 zł</div></div>
-    </div>
-    <div class="cat" id="zupy"><h3 class="serif">Zupy</h3>
-      <div class="dish"><h4>Żurek na zakwasie</h4><p>Biała kiełbasa, jajko, chrzan, ziemniaki.</p><div class="al">Alergeny: 1, 3, 10</div><div class="pr">24 zł</div></div>
-      <div class="dish"><h4>Krem z pieczonej dyni <span>WEGAN</span></h4><p>Imbir, prażone pestki, olej dyniowy.</p><div class="al">Alergeny: —</div><div class="pr">21 zł</div></div>
-    </div>
-    <div class="cat" id="glowne"><h3 class="serif">Dania główne</h3>
-      <div class="dish"><h4>Policzki wołowe w piwie</h4><p>Puree z pieczonego selera, modra kapusta, sos z jałowcem.</p><div class="al">Alergeny: 1, 7, 9</div><div class="pr">59 zł</div></div>
-      <div class="dish"><h4>Pierogi z kaszanką i jabłkiem</h4><p>Smażona cebula, majeranek, kwaśna śmietana.</p><div class="al">Alergeny: 1, 3, 7</div><div class="pr">36 zł</div></div>
-      <div class="dish"><h4>Sandacz z masłem szałwiowym</h4><p>Kasza pęczak z grzybami, pieczona marchew.</p><div class="al">Alergeny: 1, 4, 7</div><div class="pr">64 zł</div></div>
-      <div class="dish"><h4>Placki z cukinii <span>WEGE</span></h4><p>Tzatziki z koperkiem, sałatka z pomidorów.</p><div class="al">Alergeny: 1, 3, 7</div><div class="pr">34 zł</div></div>
-    </div>
-    <div class="cat" id="desery"><h3 class="serif">Desery</h3>
-      <div class="dish"><h4>Sernik baskijski</h4><p>Konfitura z wiśni.</p><div class="al">Alergeny: 1, 3, 7</div><div class="pr">22 zł</div></div>
-      <div class="dish"><h4>Szarlotka na ciepło</h4><p>Lody waniliowe, kruszonka.</p><div class="al">Alergeny: 1, 3, 7</div><div class="pr">21 zł</div></div>
-    </div>
-    <div class="cat" id="napoje"><h3 class="serif">Napoje</h3>
-      <div class="dish"><h4>Kompot domowy</h4><p>Dzbanek 1 l.</p><div class="al">&nbsp;</div><div class="pr">18 zł</div></div>
-      <div class="dish"><h4>Lemoniada sezonowa</h4><p>Pigwa, rozmaryn, miód.</p><div class="al">&nbsp;</div><div class="pr">16 zł</div></div>
-    </div>
-    <p class="legend">Alergeny: 1 gluten · 3 jaja · 4 ryby · 7 mleko · 9 seler · 10 gorczyca. Pełna lista u obsługi.</p>
-  </section>
-
-  <section id="qr">
-    <div class="qr">
-      <div class="code"><svg viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="Kod QR do menu"><rect width="35" height="35" fill="#fff"/><path fill="#1f2a24" d="M1 1h7v1h-7zM10 1h1v1h-1zM17 1h1v1h-1zM19 1h4v1h-4zM24 1h1v1h-1zM27 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h2v1h-2zM13 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM27 2h1v1h-1zM33 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h2v1h-2zM13 3h1v1h-1zM15 3h1v1h-1zM21 3h3v1h-3zM27 3h1v1h-1zM29 3h3v1h-3zM33 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h2v1h-2zM12 4h2v1h-2zM16 4h1v1h-1zM19 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM29 4h3v1h-3zM33 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h4v1h-4zM21 5h1v1h-1zM24 5h2v1h-2zM27 5h1v1h-1zM29 5h3v1h-3zM33 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h2v1h-2zM15 6h1v1h-1zM19 6h2v1h-2zM23 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h7v1h-7zM9 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h4v1h-4zM1 9h1v1h-1zM3 9h5v1h-5zM10 9h1v1h-1zM13 9h3v1h-3zM17 9h2v1h-2zM20 9h2v1h-2zM23 9h2v1h-2zM27 9h5v1h-5zM3 10h2v1h-2zM6 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h2v1h-2zM17 10h2v1h-2zM20 10h2v1h-2zM24 10h1v1h-1zM27 10h2v1h-2zM30 10h4v1h-4zM1 11h2v1h-2zM5 11h3v1h-3zM9 11h2v1h-2zM13 11h6v1h-6zM21 11h3v1h-3zM25 11h1v1h-1zM29 11h1v1h-1zM31 11h2v1h-2zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h3v1h-3zM14 12h1v1h-1zM17 12h3v1h-3zM22 12h2v1h-2zM25 12h2v1h-2zM29 12h4v1h-4zM1 13h2v1h-2zM4 13h2v1h-2zM7 13h1v1h-1zM9 13h3v1h-3zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h2v1h-2zM23 13h3v1h-3zM28 13h3v1h-3zM1 14h3v1h-3zM5 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM30 14h4v1h-4zM1 15h1v1h-1zM3 15h5v1h-5zM9 15h1v1h-1zM13 15h2v1h-2zM16 15h2v1h-2zM21 15h3v1h-3zM26 15h7v1h-7zM1 16h3v1h-3zM6 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM15 16h2v1h-2zM22 16h1v1h-1zM26 16h6v1h-6zM1 17h1v1h-1zM3 17h3v1h-3zM7 17h1v1h-1zM9 17h1v1h-1zM14 17h3v1h-3zM18 17h1v1h-1zM23 17h4v1h-4zM28 17h3v1h-3zM33 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM13 18h1v1h-1zM19 18h4v1h-4zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM33 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h3v1h-3zM9 19h4v1h-4zM14 19h4v1h-4zM19 19h1v1h-1zM21 19h3v1h-3zM26 19h4v1h-4zM31 19h2v1h-2zM4 20h2v1h-2zM8 20h4v1h-4zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h6v1h-6zM27 20h5v1h-5zM2 21h2v1h-2zM5 21h3v1h-3zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM19 21h1v1h-1zM23 21h1v1h-1zM25 21h2v1h-2zM28 21h3v1h-3zM32 21h1v1h-1zM1 22h3v1h-3zM5 22h1v1h-1zM8 22h5v1h-5zM16 22h2v1h-2zM21 22h2v1h-2zM24 22h1v1h-1zM27 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM1 23h1v1h-1zM3 23h2v1h-2zM7 23h1v1h-1zM9 23h3v1h-3zM15 23h1v1h-1zM18 23h3v1h-3zM22 23h2v1h-2zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM32 23h1v1h-1zM1 24h1v1h-1zM3 24h2v1h-2zM6 24h1v1h-1zM9 24h5v1h-5zM17 24h1v1h-1zM19 24h5v1h-5zM26 24h3v1h-3zM30 24h3v1h-3zM1 25h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM11 25h2v1h-2zM15 25h1v1h-1zM18 25h3v1h-3zM23 25h1v1h-1zM25 25h5v1h-5zM9 26h1v1h-1zM13 26h3v1h-3zM17 26h5v1h-5zM23 26h1v1h-1zM25 26h1v1h-1zM29 26h1v1h-1zM31 26h3v1h-3zM1 27h7v1h-7zM10 27h2v1h-2zM13 27h1v1h-1zM16 27h3v1h-3zM23 27h3v1h-3zM27 27h1v1h-1zM29 27h1v1h-1zM31 27h2v1h-2zM1 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM12 28h2v1h-2zM16 28h1v1h-1zM18 28h5v1h-5zM24 28h2v1h-2zM29 28h5v1h-5zM1 29h1v1h-1zM3 29h3v1h-3zM7 29h1v1h-1zM9 29h1v1h-1zM13 29h2v1h-2zM17 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h6v1h-6zM1 30h1v1h-1zM3 30h3v1h-3zM7 30h1v1h-1zM9 30h1v1h-1zM13 30h1v1h-1zM15 30h2v1h-2zM18 30h2v1h-2zM22 30h5v1h-5zM29 30h1v1h-1zM31 30h3v1h-3zM1 31h1v1h-1zM3 31h3v1h-3zM7 31h1v1h-1zM9 31h4v1h-4zM15 31h4v1h-4zM21 31h1v1h-1zM23 31h6v1h-6zM30 31h2v1h-2zM1 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM21 32h2v1h-2zM24 32h1v1h-1zM27 32h1v1h-1zM29 32h3v1h-3zM1 33h7v1h-7zM9 33h2v1h-2zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM24 33h2v1h-2zM28 33h1v1h-1zM32 33h1v1h-1z"/></svg></div>
-      <div>
-        <div class="kicker">Menu na stolik</div>
-        <h3 class="serif">Zeskanuj i zamawiaj bez czekania na kartę</h3>
-        <p>Ten sam kod drukujemy na podstawkach na stoliki. Gość widzi aktualne menu z cenami i alergenami, a zmiana ceny na stronie od razu działa przy każdym stoliku.</p>
-        <ul><li>bez reprintu kart przy każdej zmianie,</li><li>dania „wyprzedane” znikają jednym kliknięciem,</li><li>wersja PL i EN dla turystów.</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="rezerwacja">
-    <div class="res">
-      <div>
-        <div class="kicker">Rezerwacja</div>
-        <h2 class="t serif">Zarezerwuj stolik</h2>
-        <p style="color:var(--mute)">Potwierdzimy SMS-em w ciągu 15 minut. Dla grup powyżej 8 osób — zadzwoń.</p>
-        <ul class="info" id="kontakt">
-          <li><span>Pon – Czw</span><b>12:00 – 22:00</b></li>
-          <li><span>Pt – Sob</span><b>12:00 – 23:00</b></li>
-          <li><span>Niedziela</span><b>12:00 – 20:00</b></li>
-          <li><span>Adres</span><b>ul. Przykładowa 3, Warszawa</b></li>
-          <li><span>Telefon</span><b><a href="tel:+48220000000">22 000 00 00</a></b></li>
-        </ul>
-      </div>
-      <form onsubmit="return book(event)">
-        <div class="two"><div class="f"><label for="d">Dzień</label><input id="d" type="date" required></div><div class="f"><label for="g">Godzina</label><select id="g"><option>13:00</option><option>15:00</option><option>17:30</option><option>19:00</option><option>20:30</option></select></div></div>
-        <div class="two"><div class="f"><label for="o">Liczba osób</label><select id="o"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7–8</option></select></div><div class="f"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel" required></div></div>
-        <div class="f"><label for="n">Imię</label><input id="n" autocomplete="given-name" required></div>
-        <button class="btn btn-acc" type="submit">Rezerwuję stolik</button>
-        <div class="ok" id="ok" role="status">Dziękujemy! Potwierdzimy SMS-em. (formularz demonstracyjny)</div>
+<section class="book" id="rezerwacja" aria-labelledby="r-h">
+  <div class="wrap">
+    <figure>
+      <img loading="lazy" src="https://images.unsplash.com/photo-1538334421852-687c439c92f4?auto=format&fit=crop&w=1000&q=70" width="1000" height="1250" alt="Jasna sala z drewnianymi stołami i krzesłami">
+      <figcaption>40 miejsc w środku, ogródek od maja.</figcaption>
+    </figure>
+    <div>
+      <h2 class="sec-title" id="r-h">Stolik</h2>
+      <p style="margin:8px 0 0;color:var(--ink-2)">Potwierdzamy SMS-em zwykle w ciągu kwadransa. Grupy powyżej 8 osób — prosimy o telefon: <a href="tel:+48220000000">22 000 00 00</a>.</p>
+      <table class="hours" aria-label="Godziny otwarcia">
+        <tr data-d="1,2,3,4"><th>Poniedziałek – czwartek</th><td>12:00 – 22:00</td></tr>
+        <tr data-d="5,6"><th>Piątek – sobota</th><td>12:00 – 23:00</td></tr>
+        <tr data-d="0"><th>Niedziela</th><td>12:00 – 20:00</td></tr>
+      </table>
+      <form class="res" id="resForm" novalidate>
+        <div class="f"><label for="r-day">Dzień</label><select id="r-day" name="day"></select></div>
+        <div class="f"><label for="r-time">Godzina</label><select id="r-time" name="time"><option>13:00</option><option>15:00</option><option>17:30</option><option selected>19:00</option><option>20:30</option></select></div>
+        <div class="f"><label for="r-people">Liczba osób</label><select id="r-people" name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7–8</option></select></div>
+        <div class="f"><label for="r-phone">Telefon</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="np. 600 000 000"></div>
+        <div class="f full"><label for="r-name">Imię</label><input id="r-name" name="name" autocomplete="given-name" required></div>
+        <div class="f full"><label for="r-note">Uwagi (opcjonalnie)</label><textarea id="r-note" name="note" placeholder="krzesełko dla dziecka, alergia, okazja…"></textarea></div>
+        <div class="f full"><button class="btn" type="submit">Rezerwuję stolik</button></div>
+        <p class="note">Telefonu używamy tylko do potwierdzenia rezerwacji.</p>
+        <p class="ok" id="resOk" hidden>To projekt demonstracyjny — rezerwacja nie została wysłana. Na prawdziwej stronie trafi do bistro i do Ciebie przyjdzie SMS.</p>
       </form>
     </div>
-  </section>
+  </div>
+</section>
 </main>
-<footer><div class="wrap"><span class="serif">© 2026 Bistro Szparka</span><em>Projekt demonstracyjny — marka, menu i dane kontaktowe są fikcyjne.</em></div></footer>
-<div class="callbar"><a class="btn btn-line" style="background:var(--card)" href="tel:+48220000000">Zadzwoń</a><a class="btn btn-acc" href="#menu">Menu</a></div>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#">Szparka</a><p>ul. Przykładowa 3, Warszawa-Ochota · <a href="tel:+48220000000">22 000 00 00</a></p></div>
+  <div><p><b>Projekt demonstracyjny.</b> Bistro Szparka nie istnieje — nazwa, menu, ceny i dane kontaktowe są fikcyjne.</p><p>Zdjęcia: Unsplash. Strona: <a href="https://kuchundev.github.io/">kuchundev.github.io</a></p></div>
+</div></footer>
+
+<nav class="bar" aria-label="Szybkie akcje"><a href="tel:+48220000000">Zadzwoń</a><a href="#menu">Karta</a><a href="#rezerwacja">Rezerwacja</a></nav>
+
 <script>
-var d=document.getElementById('d');d.min=new Date().toISOString().slice(0,10);
-function book(e){e.preventDefault();document.getElementById('ok').style.display='block';return false}
-(function(){var h=new Date().getHours(),s=document.querySelector('#open span:last-child'),dot=document.querySelector('.dot');if(h<12||h>=22){s.textContent='Teraz zamknięte · otwieramy o 12:00';dot.style.background='#b9a98c';dot.style.boxShadow='none'}})();
-var links=[].slice.call(document.querySelectorAll('.chips a'));
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-130px 0px -60% 0px'});document.querySelectorAll('.cat').forEach(function(c){io.observe(c)})}
+(function(){
+  var now=new Date(), d=now.getDay();
+  var hrs={0:'12:00–20:00',1:'12:00–22:00',2:'12:00–22:00',3:'12:00–22:00',4:'12:00–22:00',5:'12:00–23:00',6:'12:00–23:00'};
+  var close={0:'19:30',5:'22:30',6:'22:30'};
+  document.getElementById('openToday').textContent='Otwarte dziś '+hrs[d];
+  document.getElementById('todayLine').textContent='kuchnia przyjmuje zamówienia do '+(close[d]||'21:30');
+  var days=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
+  document.getElementById('lunchDay').textContent=(d===0||d===6)?'wraca w poniedziałek':'dziś, '+days[d];
+  document.querySelectorAll('.hours tr').forEach(function(tr){ if(tr.dataset.d.split(',').indexOf(String(d))>-1) tr.classList.add('today'); });
+
+  var sel=document.getElementById('r-day');
+  for(var i=0;i<14;i++){ var x=new Date(now); x.setDate(now.getDate()+i);
+    var o=document.createElement('option'); o.value=x.toISOString().slice(0,10);
+    o.textContent=(i===0?'dziś, ':i===1?'jutro, ':days[x.getDay()]+', ')+x.getDate()+'.'+String(x.getMonth()+1).padStart(2,'0'); sel.appendChild(o); }
+
+  document.getElementById('resForm').addEventListener('submit',function(e){
+    e.preventDefault(); var ok=true;
+    ['r-phone','r-name'].forEach(function(id){ var el=document.getElementById(id); var bad=!el.value.trim(); el.setAttribute('aria-invalid',bad); el.style.borderColor=bad?'#c63a1c':''; if(bad&&ok){el.focus();ok=false;} });
+    if(ok){ var m=document.getElementById('resOk'); m.hidden=false; m.setAttribute('role','status'); }
+  });
+
+  var links=[].slice.call(document.querySelectorAll('.cats a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ links.forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id); }); var on=document.querySelector('.cats a.on'); if(on&&on.scrollIntoView&&window.innerWidth<980){ on.parentNode.scrollTo({left:on.offsetLeft-20,behavior:'smooth'}); } } }); },{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('.cat').forEach(function(s){ io.observe(s); });
+  }
+})();
 </script>
 </body>
 </html>

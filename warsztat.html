@@ -1,335 +1,332 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Warsztat Ośka — mechanika, diagnostyka i LPG | Warszawa</title>
-<meta name="description" content="Niezależny warsztat samochodowy w Warszawie: diagnostyka komputerowa, mechanika, serwis instalacji LPG, klimatyzacja i przegląd auta przed zakupem. Wycena przed naprawą.">
-<meta name="theme-color" content="#14161a">
+<title>Warsztat Ośka — mechanika, diagnostyka, LPG, klimatyzacja | Warszawa Wola</title>
+<meta name="description" content="Niezależny warsztat samochodowy na Woli. Najpierw wycena ze zdjęciami usterki na telefon, potem naprawa. Mechanika, diagnostyka komputerowa, serwis LPG, klimatyzacja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#14161a; --bg2:#1c1f25; --line:#2c3038; --ink:#f3f1ec; --mute:#a9adb5;
-  --acc:#ffc21a; --acc-ink:#14161a; --paper:#f3f1ec; --paper-ink:#1b1d21; --paper-mute:#5b5f66;
-  --r:14px; --max:1140px;
+  --bg:#e9e8e4; --panel:#ffffff; --ink:#151515; --ink-2:#4b4a46; --rule:#c9c7c0;
+  --orange:#f07c1f; --orange-2:#ffb26b; --dark:#151515;
+  --sans:'Rubik',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --max:1200px; --pad:clamp(16px,4vw,36px); --r:6px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--sans)}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-img,svg{display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:.55em;font-weight:700;text-decoration:none;border-radius:999px;padding:.9em 1.35em;font-size:1rem;border:2px solid transparent;transition:transform .15s ease,background .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn-acc{background:var(--acc);color:var(--acc-ink)}
-.btn-ghost{border-color:var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--mute)}
-.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--acc)}
-h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
-h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:.35em 0 .5em}
-.lead{color:var(--mute);font-size:1.08rem;max-width:58ch}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--orange);color:#000;padding:10px 14px;z-index:60}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(20,22,26,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:.6em;font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
-.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--acc);display:grid;place-items:center}
-.nav ul{display:flex;gap:1.6em;list-style:none}
-.nav ul a{text-decoration:none;color:var(--mute);font-weight:600;font-size:.95rem}
-.nav ul a:hover{color:var(--ink)}
-.nav .btn{padding:.6em 1.05em;font-size:.92rem}
-@media (max-width:820px){.nav ul{display:none}}
+/* signboard header */
+header.sign{position:sticky;top:0;z-index:30;background:var(--dark);color:#fff}
+header.sign .wrap{display:flex;align-items:center;gap:22px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .mark{width:44px;height:44px;background:var(--orange);color:#000;display:grid;place-items:center;font:800 24px/1 var(--sans);border-radius:var(--r)}
+.brand b{display:block;font:800 22px/1 var(--sans);letter-spacing:.02em}
+.brand small{display:block;font:400 13px/1.2 var(--sans);color:#b9b8b2;margin-top:3px}
+nav.main{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:16px}
+nav.main a{text-decoration:none;color:#e2e1dc}
+nav.main a:hover{color:var(--orange-2)}
+.phone{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;line-height:1.1;margin-left:8px}
+.phone b{font:700 22px/1 var(--mono);color:var(--orange-2)}
+.phone small{font-size:13px;color:#b9b8b2;margin-top:4px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--sans);text-decoration:none;padding:15px 20px;border-radius:var(--r);border:2px solid transparent;cursor:pointer}
+.btn.or{background:var(--orange);color:#000}
+.btn.or:hover{background:#ff8f35}
+.btn.line{border-color:#fff;color:#fff;background:transparent}
+.btn.line:hover{background:#fff;color:#000}
+.btn.dark{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:84px 0 72px}
-.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(255,194,26,.16),transparent 70%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(2.4rem,6.4vw,4.6rem);margin:.25em 0 .35em}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.badges{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px;color:var(--mute);font-size:.92rem}
-.badges span{display:flex;align-items:center;gap:.5em}
-.badges svg{color:var(--acc)}
-.card-quote{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:26px}
-.card-quote h3{font-size:1.15rem;margin-bottom:6px}
-.card-quote p{color:var(--mute);font-size:.94rem;margin-bottom:16px}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.field label{font-size:.82rem;font-weight:600;color:var(--mute)}
-.field input,.field select,.field textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.75em .85em;width:100%}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card-quote .btn{width:100%;justify-content:center;margin-top:4px}
-.form-ok{display:none;padding:14px;border-radius:10px;background:rgba(255,194,26,.12);color:var(--acc);font-weight:600;margin-top:12px}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:56px}}
+.hero{position:relative;background:#222}
+.hero img{width:100%;height:min(78vh,700px);object-fit:cover;object-position:50% 45%;opacity:.92}
+.hero .box{position:absolute;left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));bottom:clamp(20px,5vw,56px);max-width:620px;background:var(--dark);color:#fff;padding:clamp(22px,3.5vw,38px);border-radius:var(--r)}
+.hero .where{font:500 14px/1 var(--mono);color:var(--orange-2);margin:0 0 14px}
+.hero h1{margin:0;font:700 clamp(34px,4.6vw,56px)/1.04 var(--sans);letter-spacing:-.01em}
+.hero p{margin:16px 0 22px;color:#d7d6d0;font-size:18px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
 
-/* stats strip */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat{padding:28px 20px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat b{display:block;font-size:2rem;letter-spacing:-.02em}
-.stat span{color:var(--mute);font-size:.92rem}
-@media (max-width:720px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* plate strip */
+.plate{background:var(--orange);color:#000}
+.plate .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:14px;padding-bottom:14px;font:700 15px/1.3 var(--mono)}
+.plate span::before{content:"■ ";font-size:10px;vertical-align:2px}
+
+section{padding:clamp(48px,7vw,88px) 0}
+h2{margin:0 0 10px;font:700 clamp(30px,3.6vw,44px)/1.08 var(--sans);letter-spacing:-.01em}
+.kicker{font:700 13px/1 var(--mono);color:#8a4a10;margin:0 0 12px;letter-spacing:.02em}
+.sub{color:var(--ink-2);max-width:38em;margin:0}
+.sub a{white-space:nowrap}
 
 /* services */
-section{padding:88px 0}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.svc{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:border-color .15s}
-.svc:hover{border-color:#4a4f59}
-.svc .ico{width:44px;height:44px;border-radius:11px;background:rgba(255,194,26,.12);color:var(--acc);display:grid;place-items:center;margin-bottom:16px}
-.svc h3{font-size:1.12rem;margin-bottom:6px}
-.svc p{color:var(--mute);font-size:.95rem}
-.svc .from{margin-top:14px;font-weight:700;font-size:.92rem}
-.svc .from small{color:var(--mute);font-weight:500}
-@media (max-width:900px){.services{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.services{grid-template-columns:1fr}}
+.svc .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:30px;align-items:start}
+.svc ul{list-style:none;margin:0;padding:0;background:var(--panel);border-radius:var(--r)}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:20px 24px;border-bottom:1px solid #e4e3de}
+.svc li:last-child{border-bottom:0}
+.svc h3{margin:0;font:600 20px/1.25 var(--sans)}
+.svc p{margin:0;grid-column:1;color:var(--ink-2);font-size:16px}
+.svc .pr{grid-row:1/3;grid-column:2;align-self:center;font:700 16px/1 var(--mono);white-space:nowrap;background:var(--bg);padding:8px 10px;border-radius:4px}
+.svc figure{margin:0;position:sticky;top:96px}
+.svc figure img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.svc figcaption{font-size:15px;color:var(--ink-2);margin-top:10px}
 
-/* process (light) */
-.light{background:var(--paper);color:var(--paper-ink)}
-.light .lead{color:var(--paper-mute)}
-.light .eyebrow{color:#9a6d00}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;counter-reset:s}
-.step{border-top:3px solid var(--paper-ink);padding-top:18px}
-.step::before{counter-increment:s;content:"0" counter(s);font-weight:800;font-size:.9rem;color:#9a6d00}
-.step h3{font-size:1.1rem;margin:.4em 0 .3em}
-.step p{color:var(--paper-mute);font-size:.95rem}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.steps{grid-template-columns:1fr}}
+/* job card */
+.job{background:var(--dark);color:#fff}
+.job .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
+.job .kicker{color:var(--orange-2)}
+.job .sub{color:#c9c8c2}
+.card{background:#fbfaf6;color:var(--ink);border-radius:var(--r);padding:0;overflow:hidden;box-shadow:0 0 0 1px #000}
+.card header{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:2px dashed #cfcdc6;font:700 14px/1.2 var(--mono)}
+.card ol{list-style:none;margin:0;padding:6px 20px 10px;counter-reset:s}
+.card li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid #e3e1da}
+.card li:last-child{border-bottom:0}
+.card .box{width:22px;height:22px;border:2px solid var(--ink);border-radius:3px;margin-top:2px;position:relative}
+.card .box.done::after{content:"";position:absolute;left:5px;top:0;width:7px;height:13px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.card b{display:block;font-weight:600}
+.card p{margin:2px 0 0;font-size:16px;color:var(--ink-2)}
+.card .who{font:700 12px/1 var(--mono);background:#ecebe6;padding:6px 7px;border-radius:3px;white-space:nowrap}
+.card footer{padding:12px 20px;background:#ecebe6;font:500 13px/1.4 var(--mono);color:#555}
 
-/* pricing table */
-.price-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
-table{width:100%;border-collapse:collapse;font-size:.98rem}
-td{padding:14px 0;border-bottom:1px solid var(--line)}
-td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:16px}
-.note{color:var(--mute);font-size:.85rem;margin-top:14px}
-@media (max-width:900px){.price-wrap{grid-template-columns:1fr}}
+/* prices */
+.prices table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:var(--r);overflow:hidden;margin-top:28px;font-size:17px}
+.prices th,.prices td{padding:15px 20px;text-align:left;border-bottom:1px solid #e4e3de}
+.prices thead th{background:var(--ink);color:#fff;font:600 14px/1 var(--sans);letter-spacing:.02em}
+.prices td.n,.prices th.n{text-align:right;font-family:var(--mono);font-weight:700;white-space:nowrap}
+.prices td.t{font-family:var(--mono);color:var(--ink-2);white-space:nowrap}
+.prices tbody tr:hover{background:#faf8f2}
+.prices .note{margin:14px 0 0;font-size:15px;color:var(--ink-2)}
+
+.pics{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;padding-top:0}
+.pics figure{margin:0}
+.pics img{border-radius:var(--r);width:100%;aspect-ratio:3/2;object-fit:cover}
+.pics figure:last-child img{aspect-ratio:auto;height:100%}
+.pics figcaption{font-size:15px;color:var(--ink-2);margin-top:8px}
 
 /* faq */
-.faq{margin-top:32px;border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--acc);font-size:1.4rem;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--mute);margin-top:10px;max-width:70ch}
+.faq details{background:var(--panel);border-radius:var(--r);margin-top:10px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 22px/1 var(--mono);color:#8a4a10}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 22px 20px;color:var(--ink-2);max-width:46em}
 
 /* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
-.cbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.cbox h3{font-size:1rem;color:var(--mute);font-weight:600;margin-bottom:8px}
-.cbox .big{font-size:1.4rem;font-weight:800;text-decoration:none}
-.hours{list-style:none;margin-top:4px}
-.hours li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
-.hours li:last-child{border:0}
-.map{grid-column:1/-1;height:240px;border-radius:var(--r);border:1px solid var(--line);background:
-  linear-gradient(90deg,transparent 49.5%,#262a31 49.5% 50.5%,transparent 50.5%) 0 0/80px 80px,
-  linear-gradient(0deg,transparent 49.5%,#262a31 49.5% 50.5%,transparent 50.5%) 0 0/80px 80px,
-  linear-gradient(35deg,transparent 47%,#333842 47% 53%,transparent 53%),var(--bg2);display:grid;place-items:center;position:relative}
-.pin{background:var(--acc);color:var(--acc-ink);font-weight:800;padding:.55em .9em;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-@media (max-width:720px){.contact{grid-template-columns:1fr}}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
+.panel{background:var(--panel);border-radius:var(--r);padding:clamp(20px,3vw,30px)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-weight:500;font-size:15px}
+.f input,.f select,.f textarea{width:100%;min-width:0;font:400 17px/1.3 var(--sans);padding:12px 13px;border:1.5px solid #9d9b93;border-radius:var(--r);background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ink);outline:3px solid var(--orange);outline-offset:0}
+.f textarea{min-height:110px;resize:vertical}
+.ok{grid-column:1/-1;background:#fff3e6;border-left:4px solid var(--orange);padding:12px 14px;margin:0;font-size:16px}
+.map{border-radius:var(--r);overflow:hidden;background:#ddd;min-height:260px}
+.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
+dl.hours{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0 0;font-size:16px}
+dl.hours dt{color:var(--ink-2)}
+dl.hours dd{margin:0;font:700 15px/1.5 var(--mono)}
 
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.86rem}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.demo-flag{color:var(--acc)}
+footer.site{background:var(--dark);color:#bdbcb6;font-size:15px;padding:34px 0 100px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer.site a{color:#fff}
+.bar{display:none}
 
-/* mobile call bar */
-.callbar{display:none}
-@media (max-width:720px){
-  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:8px}
-  .callbar .btn{flex:1;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-  body{padding-bottom:76px}
+@media (max-width:960px){
+  nav.main{display:none}
+  .phone{margin-left:auto}
+  .hero img{height:62vh;min-height:380px}
+  .hero .box{position:relative;left:auto;bottom:auto;max-width:none;border-radius:0;margin-top:-1px}
+  .svc .grid,.job .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
+  .svc figure{position:static}
+  .svc figure img{aspect-ratio:3/2}
+  .pics{grid-template-columns:minmax(0,1fr)}
+  .pics figure:last-child img{aspect-ratio:3/2;height:auto}
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--dark);padding:8px;gap:8px}
+  .bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:var(--r);font-weight:600;text-decoration:none;color:#fff;border:1.5px solid #fff}
+  .bar a.call{background:var(--orange);color:#000;border-color:var(--orange)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.svc{transition:none}}
+@media (max-width:620px){
+  .phone small{display:none}
+  .phone b{font-size:17px}
+  .brand small{display:none}
+  .hero img{height:46vh;min-height:300px}
+  form{grid-template-columns:minmax(0,1fr)}
+  .prices th,.prices td{padding:12px 12px;font-size:15px}
+  .prices .t{display:none}
+  .svc li{grid-template-columns:minmax(0,1fr);padding:18px}
+  .svc .pr{grid-row:auto;grid-column:1;justify-self:start;margin-top:8px}
+  .card li{grid-template-columns:24px minmax(0,1fr)}
+  .card .who{grid-column:2;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip" href="#kontakt">Przejdź do formularza</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></symbol>
-  <symbol id="i-scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/></g></symbol>
-  <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 00-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 005.2-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></symbol>
-  <symbol id="i-gas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="10" rx="5"/><path d="M12 8V5M9 5h6"/></g></symbol>
-  <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></symbol>
-  <symbol id="i-tire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v5.3M12 15.2v5.3M3.5 12h5.3M15.2 12h5.3"/></g></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
-</svg>
-
-<header>
-  <nav class="wrap nav" aria-label="Główna nawigacja">
-    <a href="#" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="20" height="20" style="color:#14161a"><use href="#i-wrench"/></svg></span>Warsztat Ośka</a>
-    <ul>
-      <li><a href="#uslugi">Usługi</a></li>
-      <li><a href="#jak">Jak pracujemy</a></li>
-      <li><a href="#cennik">Cennik</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
-    </ul>
-    <a class="btn btn-acc" href="#wycena">Umów wizytę</a>
-  </nav>
-</header>
+<header class="sign"><div class="wrap">
+  <a class="brand" href="#"><span class="mark" aria-hidden="true">Ś</span><span><b>OŚKA</b><small>warsztat samochodowy · Wola</small></span></a>
+  <nav class="main" aria-label="Główna"><a href="#uslugi">Usługi</a><a href="#jak">Jak pracujemy</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a><a href="#kontakt">Dojazd</a></nav>
+  <a class="phone" href="tel:+48220000000"><b>22 000 00 00</b><small id="openNow">pn–pt 8–18 · sob 9–14</small></a>
+</div></header>
 
 <main>
-  <section class="hero" style="padding-bottom:72px">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Warszawa · Wola</div>
-        <h1>Naprawiamy to, co trzeba. <em>Nie więcej.</em></h1>
-        <p class="lead">Niezależny warsztat: diagnostyka komputerowa, mechanika, instalacje LPG i klimatyzacja. Zanim cokolwiek odkręcimy, dostajesz wycenę i zdjęcia usterki na telefon.</p>
-        <div class="cta">
-          <a class="btn btn-acc" href="#wycena">Darmowa wycena</a>
-          <a class="btn btn-ghost" href="tel:+48220000000"><svg width="18" height="18"><use href="#i-phone"/></svg>22 000 00 00</a>
-        </div>
-        <div class="badges">
-          <span><svg width="18" height="18"><use href="#i-check"/></svg>Wycena przed naprawą</span>
-          <span><svg width="18" height="18"><use href="#i-check"/></svg>Gwarancja 12 mies.</span>
-          <span><svg width="18" height="18"><use href="#i-check"/></svg>Auto zastępcze</span>
-        </div>
-      </div>
-
-      <form class="card-quote" id="wycena" onsubmit="return sendForm(event)">
-        <h3>Zapytaj o termin i cenę</h3>
-        <p>Odpowiadamy w ciągu 2 godzin w dni robocze.</p>
-        <div class="row2">
-          <div class="field"><label for="f-name">Imię</label><input id="f-name" name="name" autocomplete="given-name" required></div>
-          <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
-        </div>
-        <div class="row2">
-          <div class="field"><label for="f-car">Marka i model</label><input id="f-car" name="car" placeholder="np. Honda Accord 2.0"></div>
-          <div class="field"><label for="f-svc">Usługa</label>
-            <select id="f-svc" name="svc">
-              <option>Diagnostyka</option><option>Mechanika</option><option>Serwis LPG</option>
-              <option>Klimatyzacja</option><option>Opony</option><option>Przegląd przed zakupem</option>
-            </select>
-          </div>
-        </div>
-        <div class="field"><label for="f-msg">Co się dzieje z autem?</label><textarea id="f-msg" name="msg" rows="3" placeholder="np. stuk z przodu przy skręcie"></textarea></div>
-        <button class="btn btn-acc" type="submit">Wyślij zapytanie</button>
-        <div class="form-ok" id="form-ok" role="status">Dziękujemy! Oddzwonimy wkrótce. (formularz demonstracyjny)</div>
-      </form>
-    </div>
-  </section>
-
-  <div class="strip">
-    <div class="wrap stats">
-      <div class="stat"><b>2 h</b><span>czas odpowiedzi na zapytanie</span></div>
-      <div class="stat"><b>12 mies.</b><span>gwarancji na robociznę</span></div>
-      <div class="stat"><b>6</b><span>stanowisk serwisowych</span></div>
-      <div class="stat"><b>0 zł</b><span>za wycenę i diagnozę wstępną</span></div>
+<section class="hero" style="padding:0" aria-labelledby="h1">
+  <img src="https://images.unsplash.com/photo-1786198984387-b63cdf520602?auto=format&fit=crop&w=1800&q=72"
+       srcset="https://images.unsplash.com/photo-1786198984387-b63cdf520602?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1786198984387-b63cdf520602?auto=format&fit=crop&w=1300&q=72 1300w, https://images.unsplash.com/photo-1786198984387-b63cdf520602?auto=format&fit=crop&w=1900&q=72 1900w"
+       sizes="100vw" width="1800" height="1000" alt="Czerwony samochód z otwartą maską na podnośniku w warsztacie">
+  <div class="box">
+    <p class="where">ul. Przykładowa 12 · Warszawa-Wola</p>
+    <h1 id="h1">Zanim odkręcimy pierwszą śrubę, dostajesz wycenę na telefon.</h1>
+    <p>Mechanika, diagnostyka komputerowa, LPG i klimatyzacja. Zdjęcia usterki i koszt części wysyłamy SMS-em — naprawiamy dopiero po Twoim „tak”.</p>
+    <div class="actions">
+      <a class="btn or" href="#kontakt">Zapytaj o termin</a>
+      <a class="btn line" href="tel:+48220000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Zadzwoń</a>
     </div>
   </div>
+</section>
 
-  <section id="uslugi">
-    <div class="wrap">
-      <div class="eyebrow">Usługi</div>
-      <h2>Wszystko pod jednym dachem</h2>
-      <p class="lead">Obsługujemy auta osobowe i dostawcze do 3,5 t, benzynowe, diesle, hybrydy i auta z instalacją gazową.</p>
-      <div class="services">
-        <article class="svc"><div class="ico"><svg width="24" height="24"><use href="#i-scan"/></svg></div><h3>Diagnostyka komputerowa</h3><p>Odczyt i analiza błędów, parametry na żywo, testy podzespołów. Mówimy wprost, co jest pilne, a co może poczekać.</p><div class="from"><small>od</small> 120 zł</div></article>
-        <article class="svc"><div class="ico"><svg width="24" height="24"><use href="#i-wrench"/></svg></div><h3>Mechanika</h3><p>Zawieszenie, hamulce, rozrząd, sprzęgło, wymiana oleju i filtrów. Części oryginalne lub sprawdzone zamienniki — do wyboru.</p><div class="from"><small>od</small> 150 zł</div></article>
-        <article class="svc"><div class="ico"><svg width="24" height="24"><use href="#i-gas"/></svg></div><h3>Serwis instalacji LPG</h3><p>Przeglądy, wymiana filtrów fazy lotnej i ciekłej, regulacja, kalibracja sterownika. Auto jeździ na gazie, a nie na benzynie.</p><div class="from"><small>od</small> 180 zł</div></article>
-        <article class="svc"><div class="ico"><svg width="24" height="24"><use href="#i-snow"/></svg></div><h3>Klimatyzacja</h3><p>Napełnianie czynnikiem, test szczelności, ozonowanie i dezynfekcja układu, naprawa sprężarek.</p><div class="from"><small>od</small> 199 zł</div></article>
-        <article class="svc"><div class="ico"><svg width="24" height="24"><use href="#i-tire"/></svg></div><h3>Opony i geometria</h3><p>Sezonowa wymiana, wyważanie, przechowalnia kół, ustawienie zbieżności na nowoczesnym stanowisku 3D.</p><div class="from"><small>od</small> 100 zł</div></article>
-        <article class="svc"><div class="ico"><svg width="24" height="24"><use href="#i-search"/></svg></div><h3>Przegląd przed zakupem</h3><p>Sprawdzamy używane auto, zanim za nie zapłacisz: podnośnik, diagnostyka, grubość lakieru, jazda próbna, raport ze zdjęciami.</p><div class="from"><small>od</small> 299 zł</div></article>
-      </div>
+<div class="plate"><div class="wrap">
+  <span>osobowe i dostawcze do 3,5 t</span><span>benzyna · diesel · LPG · hybrydy</span><span>stare części oddajemy do bagażnika</span><span>faktura VAT, karta, BLIK</span>
+</div></div>
+
+<section class="svc" id="uslugi" aria-labelledby="s-h">
+  <div class="wrap">
+    <p class="kicker">co robimy</p>
+    <h2 id="s-h">Większość napraw kończymy tego samego dnia</h2>
+    <p class="sub">Ceny robocizny „od” dla typowego auta osobowego. Dokładną kwotę dostajesz po diagnozie, przed naprawą.</p>
+    <div class="grid">
+      <ul>
+        <li><h3>Diagnostyka komputerowa</h3><p>Odczyt błędów, parametry na żywo, test podzespołów. Mówimy wprost, co pilne, a co może poczekać.</p><span class="pr">od 120 zł</span></li>
+        <li><h3>Mechanika</h3><p>Zawieszenie, hamulce, rozrząd, sprzęgło, olej i filtry. Części oryginalne albo sprawdzone zamienniki — wybierasz Ty.</p><span class="pr">od 150 zł</span></li>
+        <li><h3>Serwis instalacji LPG</h3><p>Przegląd, filtry fazy lotnej i ciekłej, kalibracja sterownika — żeby auto jeździło na gazie, a nie na benzynie.</p><span class="pr">od 180 zł</span></li>
+        <li><h3>Klimatyzacja</h3><p>Napełnienie, test szczelności, ozonowanie, naprawa sprężarek.</p><span class="pr">od 199 zł</span></li>
+        <li><h3>Opony i geometria</h3><p>Wymiana sezonowa, wyważanie, przechowalnia kół, zbieżność.</p><span class="pr">od 100 zł</span></li>
+        <li><h3>Sprawdzenie auta przed zakupem</h3><p>Podnośnik, diagnostyka, grubość lakieru, jazda próbna, raport ze zdjęciami — zanim zapłacisz sprzedającemu.</p><span class="pr">od 299 zł</span></li>
+      </ul>
+      <figure>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1761074342668-c38fc2e62e67?auto=format&fit=crop&w=900&q=70" width="900" height="1125" alt="Klucze i szczypce zawieszone na ścianie warsztatu">
+        <figcaption>Jeśli w trakcie wyjdzie coś nowego — przerywamy i dzwonimy.</figcaption>
+      </figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="jak" class="light">
-    <div class="wrap">
-      <div class="eyebrow">Jak pracujemy</div>
-      <h2>Bez niespodzianek na fakturze</h2>
-      <p class="lead">Każda naprawa przechodzi przez te same cztery kroki. Ty decydujesz, zanim zapłacisz.</p>
-      <div class="steps">
-        <div class="step"><h3>Zgłoszenie</h3><p>Formularz albo telefon. Proponujemy termin — zwykle w ciągu 1–2 dni roboczych.</p></div>
-        <div class="step"><h3>Diagnoza</h3><p>Sprawdzamy auto i wysyłamy na telefon opis usterki, zdjęcia i wycenę części oraz robocizny.</p></div>
-        <div class="step"><h3>Akceptacja</h3><p>Naprawiamy tylko to, co zatwierdzisz. Jeśli wyjdzie coś nowego — najpierw dzwonimy.</p></div>
-        <div class="step"><h3>Odbiór</h3><p>Oddajemy wymienione części, fakturę i historię serwisową. Gwarancja 12 miesięcy.</p></div>
-      </div>
+<section class="job" id="jak" aria-labelledby="j-h">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">jak to wygląda</p>
+      <h2 id="j-h">Bez niespodzianek na fakturze</h2>
+      <p class="sub">Każde auto przechodzi te same cztery kroki. Płacisz tylko za to, co sam zatwierdziłeś.</p>
     </div>
-  </section>
-
-  <section id="cennik">
-    <div class="wrap price-wrap">
-      <div>
-        <div class="eyebrow">Cennik</div>
-        <h2>Orientacyjne ceny</h2>
-        <p class="lead">Ceny robocizny brutto dla typowego auta osobowego. Dokładną kwotę podajemy po diagnozie — zanim zaczniemy pracę.</p>
-        <a class="btn btn-acc" href="#wycena" style="margin-top:24px">Zapytaj o swoje auto</a>
-      </div>
-      <div>
-        <table>
-          <tbody>
-            <tr><td>Diagnostyka komputerowa z raportem</td><td>120 zł</td></tr>
-            <tr><td>Wymiana oleju i filtra oleju</td><td>od 90 zł</td></tr>
-            <tr><td>Wymiana klocków hamulcowych (oś)</td><td>od 150 zł</td></tr>
-            <tr><td>Przegląd instalacji LPG z filtrami</td><td>od 180 zł</td></tr>
-            <tr><td>Serwis klimatyzacji z ozonowaniem</td><td>od 199 zł</td></tr>
-            <tr><td>Wymiana kompletu kół z wyważeniem</td><td>od 100 zł</td></tr>
-            <tr><td>Ustawienie geometrii 3D</td><td>od 160 zł</td></tr>
-            <tr><td>Przegląd auta przed zakupem</td><td>od 299 zł</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Ceny nie obejmują części. Na życzenie dobieramy części w dwóch wariantach cenowych.</p>
-      </div>
+    <div class="card" role="group" aria-label="Przykładowe zlecenie naprawy">
+      <header><span>ZLECENIE NAPRAWY</span><span>nr ____ / Wola</span></header>
+      <ol>
+        <li><span class="box done" aria-hidden="true"></span><div><b>Zgłoszenie</b><p>Telefon albo formularz. Termin zwykle w ciągu 1–2 dni roboczych.</p></div><span class="who">Ty</span></li>
+        <li><span class="box done" aria-hidden="true"></span><div><b>Diagnoza</b><p>Opis usterki, zdjęcia i wycena części oraz robocizny — SMS-em.</p></div><span class="who">my</span></li>
+        <li><span class="box" aria-hidden="true"></span><div><b>Akceptacja</b><p>Odpisujesz „tak” albo wybierasz tańszy wariant części.</p></div><span class="who">Ty</span></li>
+        <li><span class="box" aria-hidden="true"></span><div><b>Odbiór</b><p>Faktura, wpis do historii serwisowej i wymienione części w bagażniku.</p></div><span class="who">my</span></li>
+      </ol>
+      <footer>Gwarancja na robociznę: 12 miesięcy.</footer>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="faq" style="padding-top:0">
-    <div class="wrap">
-      <div class="eyebrow">FAQ</div>
-      <h2>Najczęstsze pytania</h2>
-      <div class="faq">
-        <details><summary>Czy mogę przywieźć własne części?</summary><p>Tak. Montujemy części klienta, ale gwarancja obejmuje wtedy tylko robociznę. Jeśli część okaże się wadliwa, ponowny montaż jest płatny.</p></details>
-        <details><summary>Ile trwa typowa naprawa?</summary><p>Większość napraw mechanicznych kończymy tego samego dnia. Przy dłuższych naprawach możemy udostępnić auto zastępcze — zapytaj przy rezerwacji.</p></details>
-        <details><summary>Czy serwisujecie hybrydy?</summary><p>Tak — wykonujemy obsługę bieżącą, diagnostykę i naprawy układów hamulcowych oraz zawieszenia w autach hybrydowych.</p></details>
-        <details><summary>Jakie formy płatności akceptujecie?</summary><p>Gotówka, karta, BLIK oraz przelew dla firm. Wystawiamy faktury VAT.</p></details>
+<section class="prices" id="cennik" aria-labelledby="p-h">
+  <div class="wrap">
+    <p class="kicker">cennik</p>
+    <h2 id="p-h">Orientacyjne ceny robocizny</h2>
+    <table>
+      <thead><tr><th scope="col">Usługa</th><th scope="col" class="t">Czas</th><th scope="col" class="n">Cena brutto</th></tr></thead>
+      <tbody>
+        <tr><td>Diagnostyka komputerowa z raportem</td><td class="t">ok. 45 min</td><td class="n">120 zł</td></tr>
+        <tr><td>Wymiana oleju i filtra oleju</td><td class="t">ok. 30 min</td><td class="n">od 90 zł</td></tr>
+        <tr><td>Klocki hamulcowe (jedna oś)</td><td class="t">ok. 1 h</td><td class="n">od 150 zł</td></tr>
+        <tr><td>Przegląd LPG z filtrami</td><td class="t">ok. 1 h</td><td class="n">od 180 zł</td></tr>
+        <tr><td>Serwis klimatyzacji z ozonowaniem</td><td class="t">ok. 1,5 h</td><td class="n">od 199 zł</td></tr>
+        <tr><td>Wymiana kompletu kół z wyważeniem</td><td class="t">ok. 40 min</td><td class="n">od 100 zł</td></tr>
+        <tr><td>Sprawdzenie auta przed zakupem</td><td class="t">ok. 1,5 h</td><td class="n">od 299 zł</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Ceny nie obejmują części. Na życzenie podajemy dwa warianty: oryginał i sprawdzony zamiennik.</p>
+  </div>
+</section>
+
+<section class="pics wrap" aria-label="Zdjęcia warsztatu" style="padding-bottom:0">
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?auto=format&fit=crop&w=1100&q=70" width="1100" height="733" alt="Mechanik w rękawicach przy kole samochodu"><figcaption>Opony: wymiana, wyważanie i przechowalnia kół na miejscu.</figcaption></figure>
+  <figure><img loading="lazy" src="https://images.unsplash.com/photo-1760310936486-4dd450aab2a8?auto=format&fit=crop&w=800&q=70" width="800" height="900" alt="Stół warsztatowy i ściana z narzędziami"><figcaption>Kawa i Wi-Fi, jeśli czekasz na miejscu.</figcaption></figure>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="f-h">
+  <div class="wrap">
+    <p class="kicker">pytania</p>
+    <h2 id="f-h">Zanim zadzwonisz</h2>
+    <details><summary>Czy mogę przywieźć własne części?</summary><p>Tak. Gwarancja obejmuje wtedy tylko robociznę — jeśli część okaże się wadliwa, ponowny montaż jest płatny.</p></details>
+    <details><summary>Ile trwa typowa naprawa?</summary><p>Większość napraw mechanicznych kończymy tego samego dnia. Przy dłuższych możemy pożyczyć auto zastępcze — zapytaj przy umawianiu, mamy jedno.</p></details>
+    <details><summary>Serwisujecie hybrydy?</summary><p>Tak: obsługa bieżąca, diagnostyka, hamulce i zawieszenie. Naprawy baterii wysokonapięciowych zlecamy wyspecjalizowanemu serwisowi i mówimy o tym od razu.</p></details>
+    <details><summary>Jak mogę zapłacić?</summary><p>Gotówka, karta, BLIK albo przelew dla firm. Wystawiamy faktury VAT.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="c-h">
+  <div class="wrap">
+    <p class="kicker">kontakt</p>
+    <h2 id="c-h">Opisz, co się dzieje z autem</h2>
+    <p class="sub">Oddzwaniamy w ciągu 2 godzin w dni robocze. Pilne — lepiej zadzwoń: <a href="tel:+48220000000" class="mono">22 000 00 00</a>.</p>
+    <div class="grid">
+      <div class="panel">
+        <form id="f" novalidate>
+          <div class="f"><label for="f-name">Imię</label><input id="f-name" autocomplete="given-name" required></div>
+          <div class="f"><label for="f-tel">Telefon</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+          <div class="f"><label for="f-car">Marka, model, rok</label><input id="f-car" placeholder="np. Honda Accord 2.0, 2010"></div>
+          <div class="f"><label for="f-svc">Czego dotyczy</label><select id="f-svc"><option>Nie wiem — trzeba sprawdzić</option><option>Diagnostyka</option><option>Mechanika</option><option>LPG</option><option>Klimatyzacja</option><option>Opony</option><option>Sprawdzenie przed zakupem</option></select></div>
+          <div class="f full"><label for="f-msg">Co się dzieje?</label><textarea id="f-msg" placeholder="np. stuk z przodu przy skręcie, od tygodnia"></textarea></div>
+          <div class="f full"><button class="btn dark" type="submit">Wyślij zapytanie</button></div>
+          <p class="ok" id="ok" hidden>Projekt demonstracyjny — zapytanie nie zostało wysłane. Na prawdziwej stronie trafi do warsztatu i na Twój telefon przyjdzie potwierdzenie.</p>
+        </form>
       </div>
-    </div>
-  </section>
-
-  <section id="kontakt" style="padding-top:0">
-    <div class="wrap">
-      <div class="eyebrow">Kontakt</div>
-      <h2>Wpadnij albo zadzwoń</h2>
-      <div class="contact">
-        <div class="cbox">
-          <h3>Telefon i adres</h3>
-          <a class="big" href="tel:+48220000000">22 000 00 00</a>
-          <p style="margin-top:10px;color:var(--mute)">ul. Przykładowa 12<br>01-000 Warszawa</p>
+      <div class="panel" style="display:flex;flex-direction:column;gap:16px">
+        <div class="map"><iframe title="Mapa dojazdu — Warszawa Wola" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=20.9640%2C52.2310%2C20.9930%2C52.2425&amp;layer=mapnik&amp;marker=52.2367%2C20.9785"></iframe></div>
+        <div>
+          <b>ul. Przykładowa 12, 01-000 Warszawa</b>
+          <dl class="hours"><dt>pon – pt</dt><dd>8:00 – 18:00</dd><dt>sobota</dt><dd>9:00 – 14:00</dd><dt>niedziela</dt><dd>nieczynne</dd></dl>
         </div>
-        <div class="cbox">
-          <h3>Godziny otwarcia</h3>
-          <ul class="hours">
-            <li><span>Pon – Pt</span><b>8:00 – 18:00</b></li>
-            <li><span>Sobota</span><b>9:00 – 14:00</b></li>
-            <li><span>Niedziela</span><b>nieczynne</b></li>
-          </ul>
-        </div>
-        <div class="map" role="img" aria-label="Mapa dojazdu (demonstracyjna)"><span class="pin">Warsztat Ośka</span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Warsztat Ośka</span>
-    <span class="demo-flag">Projekt demonstracyjny — marka i dane kontaktowe są fikcyjne.</span>
-  </div>
-</footer>
+<footer class="site"><div class="wrap">
+  <p><b style="color:#fff">Warsztat Ośka</b> · ul. Przykładowa 12, Warszawa · <a href="tel:+48220000000">22 000 00 00</a></p>
+  <p><b style="color:#fff">Projekt demonstracyjny</b> — warsztat, adres i telefon są fikcyjne. Zdjęcia: Unsplash. Mapa: © OpenStreetMap. Strona: <a href="https://kuchundev.github.io/">kuchundev.github.io</a></p>
+</div></footer>
 
-<div class="callbar">
-  <a class="btn btn-ghost" style="background:var(--bg2)" href="tel:+48220000000"><svg width="18" height="18"><use href="#i-phone"/></svg>Zadzwoń</a>
-  <a class="btn btn-acc" href="#wycena">Wycena</a>
-</div>
+<nav class="bar" aria-label="Szybkie akcje"><a class="call" href="tel:+48220000000">Zadzwoń</a><a href="#kontakt">Zapytaj o termin</a></nav>
 
 <script>
-function sendForm(e){
-  e.preventDefault();
-  document.getElementById('form-ok').style.display='block';
-  e.target.querySelector('button').disabled=true;
-  return false;
-}
+(function(){
+  var n=new Date(), d=n.getDay(), h=n.getHours()+n.getMinutes()/60;
+  var open=(d>=1&&d<=5&&h>=8&&h<18)||(d===6&&h>=9&&h<14);
+  document.getElementById('openNow').textContent=open?'teraz otwarte':'teraz zamknięte · pn–pt 8–18';
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault(); var first=null;
+    ['f-name','f-tel'].forEach(function(id){ var el=document.getElementById(id), bad=!el.value.trim(); el.setAttribute('aria-invalid',bad); el.style.borderColor=bad?'#c2410c':''; if(bad&&!first) first=el; });
+    if(first){ first.focus(); return; }
+    var ok=document.getElementById('ok'); ok.hidden=false; ok.setAttribute('role','status');
+  });
+})();
 </script>
 </body>
 </html>
