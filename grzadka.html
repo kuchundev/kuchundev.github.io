@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grządka podwyższona — konfigurator 3D (demo)</title>
+<meta name="description" content="Projekt demonstracyjny: strona produktu z konfiguratorem 3D drewnianej grządki podwyższonej. Wymiary z listy, drewno, kolor, dodatki, cena i ilość ziemi na żywo.">
+<meta property="og:title" content="Grządka podwyższona — konfigurator 3D (demo)">
+<meta property="og:description" content="Ustaw wymiary, drewno i dodatki — model 3D, cena i ilość ziemi zmieniają się od razu.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2B2A26; --mute:#6B675C; --line:#DDD6C8; --paper:#FBF9F4; --card:#FFFFFF;
+  --leaf:#3E5B2E; --leaf-ink:#FFFFFF; --wood:#A8713F; --scene:#EEF0E8; --ground:#DCD8CB; --focus:#1F6FEB; --warn:#9A4A1E;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#ECE8DF; --mute:#A8A293; --line:#3A3830; --paper:#171612; --card:#1F1E19;
+    --leaf:#8DB36F; --leaf-ink:#14200C; --wood:#D19A63; --scene:#1C1F19; --ground:#2C2C25; --focus:#6AA7FF; --warn:#E59466; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#ECE8DF; --mute:#A8A293; --line:#3A3830; --paper:#171612; --card:#1F1E19;
+  --leaf:#8DB36F; --leaf-ink:#14200C; --wood:#D19A63; --scene:#1C1F19; --ground:#2C2C25; --focus:#6AA7FF; --warn:#E59466; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:650;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.brand{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.02em;white-space:nowrap}
+.brand small{font-family:"Work Sans",sans-serif;font-weight:500;font-size:12px;color:var(--mute);letter-spacing:0;margin-left:8px}
+.top nav{display:flex;gap:16px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--mute)}
+.badge{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:start}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;overflow:hidden;background:var(--scene)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--mute);pointer-events:none;transition:opacity .3s}
+.reset{position:absolute;right:14px;top:12px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.dim{position:absolute;left:0;top:0;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;will-change:transform}
+.nogl{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:var(--mute)}
+
+.panel{background:var(--card);border-left:1px solid var(--line);padding:22px 24px 26px;display:flex;flex-direction:column;gap:18px}
+.panel h1{font-size:27px;line-height:1.12}
+.lead{margin:6px 0 0;color:var(--mute);font-size:15px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:600;font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between;width:100%}
+legend span{font-weight:400;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;gap:7px;min-height:40px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--card);font-variant-numeric:tabular-nums}
+.opt input:checked + span{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.opt input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
+.opt i{width:20px;height:20px;border-radius:4px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.adds{display:grid;gap:6px}
+.add{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:14px;cursor:pointer}
+.add input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--leaf)}
+.add b{font-weight:500}
+.add small{display:block;color:var(--mute);font-size:12.5px}
+.add em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.add.off{opacity:.55;cursor:not-allowed}
+.add.off small{color:var(--warn)}
+.sum{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.sum .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.big{font-family:"Fraunces",Georgia,serif;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 0}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.facts dt{font-size:12px;color:var(--mute)}
+.facts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--mute);margin:0}
+.btn{font:inherit;font-weight:600;font-size:16px;border-radius:8px;padding:13px 16px;cursor:pointer;width:100%;border:1px solid var(--leaf);background:var(--leaf);color:var(--leaf-ink);text-align:center;text-decoration:none;display:block}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+
+section.band{max-width:1080px;margin:0 auto;padding:56px 20px}
+.band h2{font-size:30px;margin-bottom:22px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.why h3{font-size:19px;margin-bottom:6px}
+.why p{margin:0;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;width:38%}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mute)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+form{display:grid;gap:10px}
+form label{font-size:14px;display:grid;gap:4px}
+form input[type=text],form input[type=email],form input[type=tel],form textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 11px;width:100%}
+form textarea{min-height:76px;resize:vertical}
+#variant{background:var(--paper);color:var(--ink);font-size:14px;min-height:96px}
+.check{display:flex !important;gap:9px;align-items:flex-start;font-size:13px;color:var(--mute)}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--leaf)}
+.msg{font-size:14px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);display:none}
+.msg.ok{display:block;border-color:var(--leaf)}
+.msg.err{display:block;border-color:var(--warn)}
+footer{border-top:1px solid var(--line);padding:22px 20px 30px;text-align:center;font-size:13px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .brand small{display:none}
+  .cfg{grid-template-columns:1fr;min-height:0}
+  .stage{height:46vh;height:46svh;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+  .panel{border-left:0;padding:18px 16px 26px}
+  .panel h1{font-size:23px}
+  .why,.ask{grid-template-columns:1fr;gap:22px}
+  section.band{padding:40px 16px}
+  .band h2{font-size:25px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">ZAGON<small>grządki podwyższone</small></div>
+  <nav><a href="#wymiary">Wymiary i materiały</a><a href="#faq">Pytania</a><a href="#zapytanie">Zapytanie</a></nav>
+  <span class="badge">Projekt demonstracyjny</span>
+</header>
+
+<div class="cfg" id="konfigurator">
+  <div class="stage" id="stage">
+    <div class="hint" id="hint">Przeciągnij, aby obrócić. Kółko lub dwa palce: przybliżenie.</div>
+    <button class="reset" id="reset" type="button">Widok startowy</button>
+    <div class="dim" id="dimL"></div><div class="dim" id="dimW"></div><div class="dim" id="dimH"></div>
+    <div class="nogl" id="nogl">Ta przeglądarka nie obsługuje grafiki 3D. Wariant, cenę i zapytanie można ustawić w panelu obok.</div>
+  </div>
+
+  <main class="panel">
+    <header>
+      <h1>Grządka podwyższona z modułów</h1>
+      <p class="lead">Na taras, balkon i do ogrodu. Wybierz wymiary, drewno i dodatki — model, cena i ilość ziemi zmieniają się od razu.</p>
+    </header>
+    <fieldset><legend>Długość</legend><div class="opts" data-key="L"></div></fieldset>
+    <fieldset><legend>Szerokość</legend><div class="opts" data-key="W"></div></fieldset>
+    <fieldset><legend>Wysokość <span id="rowsInfo"></span></legend><div class="opts" data-key="rows"></div></fieldset>
+    <fieldset><legend>Drewno</legend><div class="opts" data-key="wood"></div></fieldset>
+    <fieldset><legend>Kolor</legend><div class="opts" data-key="color"></div></fieldset>
+    <fieldset><legend>Dodatki</legend><div class="adds" id="adds"></div></fieldset>
+
+    <section class="sum" aria-live="polite">
+      <div class="row"><span>Cena zestawu</span><span class="big" id="price"></span></div>
+      <dl class="facts">
+        <div><dt>Ziemi potrzeba</dt><dd id="soil"></dd></div>
+        <div><dt>Desek</dt><dd id="boards"></dd></div>
+        <div><dt>Waga z ziemią</dt><dd id="weight"></dd></div>
+      </dl>
+      <p class="note" id="priceNet"></p>
+    </section>
+    <a class="btn" href="#zapytanie" id="askBtn">Zapytaj o ten wariant</a>
+  </main>
+</div>
+
+<section class="band">
+  <h2>Dlaczego podwyższona</h2>
+  <div class="why">
+    <div><h3>Bez schylania</h3><p>Przy 4–5 deskach pracujesz na wysokości kolan i bioder — sadzenie i pielenie bez bólu pleców.</p></div>
+    <div><h3>Wcześniejszy start</h3><p>Ziemia w skrzyni szybciej nagrzewa się wiosną, a dobra ziemia od razu oznacza mniej chwastów.</p></div>
+    <div><h3>Moduły zamiast budowy</h3><p>Deski łączone na wpust, bez wkrętów. Grządkę podwyższysz później, dokładając kolejny rząd.</p></div>
+  </div>
+</section>
+
+<section class="band" id="wymiary">
+  <h2>Wymiary i materiały</h2>
+  <table>
+    <tr><th>Deska</th><td>14,5 cm wysokości, 28 mm grubości, łączenie na wpust</td></tr>
+    <tr><th>Długość / szerokość</th><td>80–200 cm / 40–100 cm (wymiary zewnętrzne)</td></tr>
+    <tr><th>Wysokość</th><td>2–5 desek: 29–73 cm</td></tr>
+    <tr><th>Drewno</th><td>sosna impregnowana ciśnieniowo, modrzew syberyjski, sosna termowana</td></tr>
+    <tr><th>Wykończenie</th><td>naturalne albo lazura na bazie wody</td></tr>
+    <tr><th>W zestawie</th><td>deski, 4 słupki narożne, instrukcja montażu</td></tr>
+  </table>
+</section>
+
+<section class="band" id="faq">
+  <h2>Pytania</h2>
+  <details><summary>Ile ziemi kupić?</summary><p>Konfigurator liczy objętość dla wybranego wariantu. Dolną część wysokiej grządki można wypełnić gałęziami i kompostem, wtedy ziemi idzie mniej.</p></details>
+  <details><summary>Czy grządkę na kółkach da się przesuwać z ziemią?</summary><p>Tylko mniejsze warianty: wilgotna ziemia waży ok. 1,2–1,5 t na m³. Dlatego kółka są dostępne do ok. 250 kg razem z ziemią — przy większych konfigurator je wyłącza.</p></details>
+  <details><summary>Czy drewno trzeba zabezpieczać od środka?</summary><p>Zalecamy folię na ścianki: oddziela wilgotną ziemię od drewna i wydłuża jego życie o kilka sezonów.</p></details>
+  <details><summary>Jak długo trwa wysyłka?</summary><p>W demo — przykładowo 3–5 dni roboczych, paczka kurierska; większe warianty na palecie.</p></details>
+</section>
+
+<section class="band" id="zapytanie">
+  <div class="ask">
+    <div>
+      <h2>Zapytaj o ten wariant</h2>
+      <p class="lead">Wariant z konfiguratora jest już w formularzu. Odpowiemy z dokładną ceną i terminem wysyłki.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Wybrany wariant<textarea id="variant" name="variant" readonly></textarea></label>
+      <label>Imię<input type="text" name="name" autocomplete="given-name" required></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email"></label>
+      <label>Telefon<input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Kod pocztowy dostawy<input type="text" name="zip" inputmode="numeric" placeholder="00-000" autocomplete="postal-code"></label>
+      <label>Uwagi<textarea name="note" placeholder="np. 2 sztuki, dostawa na balkon na 3. piętrze"></textarea></label>
+      <label class="check"><input type="checkbox" name="consent"> Zgadzam się na kontakt w sprawie tego zapytania.</label>
+      <div class="msg" id="msg" role="status"></div>
+      <button class="btn" type="submit">Wyślij zapytanie</button>
+    </form>
+  </div>
+</section>
+
+<footer>Projekt demonstracyjny: marka ZAGON, ceny i zdjęcia są przykładowe. Konfigurator: czysty Three.js, model budowany w kodzie z desek, scena renderuje się tylko przy ruchu lub zmianie opcji. Autor: <a href="https://kuchundev.github.io">kuchun.dev</a></footer>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------- dane (w wersji docelowej: jeden plik albo arkusz Google) ---------- */
+const BOARD_H = 0.145, T = 0.028, GAP = 0.003, POST = 0.045;
+const OPTIONS = {
+  L: [80, 120, 160, 200].map(v=>({ v, label: v+' cm' })),
+  W: [40, 60, 80, 100].map(v=>({ v, label: v+' cm' })),
+  rows: [2, 3, 4, 5].map(v=>({ v, label: fmtCm(v*BOARD_H*100) })),
+  wood: [
+    { v:'sosna',   label:'Sosna impregnowana', perM:16, hex:'#C9A36B', note:'' },
+    { v:'modrzew', label:'Modrzew syberyjski', perM:27, hex:'#C98A55', note:'' },
+    { v:'termo',   label:'Sosna termowana',    perM:31, hex:'#8A5A35', note:'' },
+  ],
+  color: [
+    { v:'nat',    label:'Naturalny',     tint:null,      pct:0 },
+    { v:'orzech', label:'Lazura orzech', tint:'#6E4527', pct:0.12 },
+    { v:'szary',  label:'Lazura szara',  tint:'#8E8C86', pct:0.12 },
+    { v:'zielen', label:'Lazura zieleń', tint:'#4F6B4A', pct:0.12 },
+  ],
+};
+const ADDS = [
+  { v:'wheels', label:'Kółka z hamulcem', desc:'4 szt., do ok. 250 kg z ziemią', price:()=>149 },
+  { v:'slug',   label:'Osłona przed ślimakami', desc:'listwa ze stali nierdzewnej z wywiniętą krawędzią', price:s=>Math.round(per(s)*19) },
+  { v:'mesh',   label:'Siatka przeciw kretom', desc:'ocynkowana, na dno grządki', price:s=>Math.round(s.L*s.W/1e4*29+9) },
+  { v:'liner',  label:'Folia na ścianki', desc:'kubełkowa, oddziela ziemię od drewna', price:s=>Math.round(per(s)*hgt(s)*24+9) },
+];
+const PRICING = { kit:89, vat:0.23, soilKgPerL:1.3, wheelsMaxKg:250 };
+const state = { L:120, W:60, rows:3, wood:'sosna', color:'nat', adds:new Set(['slug']) };
+
+const $ = id => document.getElementById(id);
+function fmtCm(cm){ return (Math.round(cm*10)/10).toLocaleString('pl-PL')+' cm'; }
+const zl = n => Math.round(n).toLocaleString('pl-PL')+' zł';
+const per = s => 2*(s.L+s.W)/100;          // obwód, m
+const hgt = s => s.rows*BOARD_H;            // wysokość, m
+const plural = (n,a,b,c) => n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
+
+function calc(s=state){
+  const L=s.L/100, W=s.W/100, H=hgt(s);
+  const soilL = Math.round((L-2*T)*(W-2*T)*(H-0.03)*1000);
+  const wood = OPTIONS.wood.find(o=>o.v===s.wood), col = OPTIONS.color.find(o=>o.v===s.color);
+  const boardM = s.rows*2*(L+W) + 4*H;
+  const woodKg = boardM*BOARD_H*T*(s.wood==='modrzew'?620:500) + 4*H*POST*POST*500;
+  const kg = Math.round(soilL*PRICING.soilKgPerL + woodKg);
+  const wheelsOk = kg <= PRICING.wheelsMaxKg;
+  let gross = PRICING.kit + boardM*wood.perM*(1+col.pct);
+  for (const a of ADDS) if (s.adds.has(a.v) && (a.v!=='wheels' || wheelsOk)) gross += a.price(s);
+  gross = Math.round(gross/10)*10 - 1;
+  return { soilL, kg, wheelsOk, boards:s.rows*4, gross, net:Math.round(gross/(1+PRICING.vat)) };
+}
+
+/* ---------- panel ---------- */
+document.querySelectorAll('.opts').forEach(box=>{
+  const key = box.dataset.key;
+  OPTIONS[key].forEach(o=>{
+    const lab = document.createElement('label'); lab.className='opt';
+    const sw = o.hex||o.tint ? `<i style="background:${o.tint||o.hex}"></i>` : (key==='color' ? `<i style="background:${OPTIONS.wood.find(w=>w.v===state.wood).hex}" data-natural></i>` : '');
+    lab.innerHTML = `<input type="radio" name="${key}" value="${o.v}" ${String(state[key])===String(o.v)?'checked':''}><span>${sw}${o.label}</span>`;
+    lab.querySelector('input').addEventListener('change', e=>{ state[key] = typeof o.v==='number' ? o.v : e.target.value; update(key==='rows'); });
+    box.appendChild(lab);
+  });
+});
+const addsBox = $('adds');
+ADDS.forEach(a=>{
+  const lab = document.createElement('label'); lab.className='add'; lab.dataset.v=a.v;
+  lab.innerHTML = `<input type="checkbox" value="${a.v}" ${state.adds.has(a.v)?'checked':''}><span><b>${a.label}</b><small>${a.desc}</small></span><em></em>`;
+  lab.querySelector('input').addEventListener('change', e=>{ e.target.checked ? state.adds.add(a.v) : state.adds.delete(a.v); update(false); });
+  addsBox.appendChild(lab);
+});
+
+function variantText(c){
+  const wood = OPTIONS.wood.find(o=>o.v===state.wood).label, col = OPTIONS.color.find(o=>o.v===state.color).label;
+  const adds = ADDS.filter(a=>state.adds.has(a.v) && (a.v!=='wheels'||c.wheelsOk)).map(a=>a.label.toLowerCase());
+  return `${state.L} × ${state.W} cm, wysokość ${fmtCm(hgt(state)*100)} (${state.rows} ${plural(state.rows,'deska','deski','desek')})\n${wood}, ${col.toLowerCase()}\nDodatki: ${adds.length?adds.join(', '):'brak'}\nCena: ${zl(c.gross)} brutto, ziemi ok. ${c.soilL} l`;
+}
+
+function update(rebuild){
+  const c = calc();
+  $('price').textContent = zl(c.gross);
+  $('priceNet').textContent = `${zl(c.net)} netto + 23% VAT. Ceny w demo są przykładowe, bez kosztu dostawy.`;
+  $('soil').textContent = c.soilL.toLocaleString('pl-PL')+' l';
+  $('boards').textContent = c.boards + ' + 4 słupki';
+  $('weight').textContent = '~'+c.kg.toLocaleString('pl-PL')+' kg';
+  $('rowsInfo').textContent = `${state.rows} ${plural(state.rows,'deska','deski','desek')}`;
+  document.querySelectorAll('[data-natural]').forEach(i=>i.style.background = OPTIONS.wood.find(w=>w.v===state.wood).hex);
+  ADDS.forEach(a=>{
+    const lab = addsBox.querySelector(`[data-v="${a.v}"]`), inp = lab.querySelector('input');
+    const off = a.v==='wheels' && !c.wheelsOk;
+    lab.classList.toggle('off', off); inp.disabled = off;
+    lab.querySelector('small').textContent = off ? `Niedostępne: ten wariant waży z ziemią ok. ${c.kg} kg (limit 250 kg).` : a.desc;
+    lab.querySelector('em').textContent = '+'+zl(a.price(state));
+  });
+  $('variant').value = variantText(c);
+  if (gl){ build(rebuild); needs = true; }
+}
+
+/* ---------- scena 3D ---------- */
+const stage = $('stage');
+let gl = true, renderer, scene, camera, controls, model, ground, woodMat, postMat, soilMat, metalMat, leafMat, needs = true, anim = null;
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+try { renderer = new THREE.WebGLRenderer({ antialias:true }); } catch(e){ gl = false; }
+
+function grainTexture(){
+  const c = document.createElement('canvas'); c.width = 512; c.height = 64;
+  const x = c.getContext('2d'); x.fillStyle = '#f2f2f2'; x.fillRect(0,0,512,64);
+  for (let i=0;i<70;i++){
+    const y = Math.random()*64, a = 0.05+Math.random()*0.12;
+    x.strokeStyle = `rgba(60,40,20,${a})`; x.lineWidth = 0.6+Math.random()*1.6;
+    x.beginPath(); x.moveTo(0,y);
+    for (let px=0; px<=512; px+=32) x.lineTo(px, y + Math.sin(px/70+i)*2.2);
+    x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+
+if (gl){
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.prepend(renderer.domElement);
+  renderer.domElement.setAttribute('aria-label','Model 3D grządki. Przeciągnij, aby obrócić.');
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(36, 1, 0.05, 50);
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.09; controls.enablePan = false;
+  controls.minDistance = 0.9; controls.maxDistance = 7; controls.maxPolarAngle = Math.PI*0.47;
+  controls.addEventListener('change', ()=>{ needs = true; });
+  controls.addEventListener('start', ()=>{ $('hint').style.opacity = 0; });
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8572, 1.1));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  sun.position.set(2.2, 4, 2.8); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera, { left:-2, right:2, top:2, bottom:-2, near:0.5, far:12 });
+  sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; scene.add(sun);
+
+  ground = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ roughness:1 }));
+  ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+
+  woodMat  = new THREE.MeshStandardMaterial({ map:grainTexture(), roughness:0.85 });
+  postMat  = new THREE.MeshStandardMaterial({ roughness:0.9 });
+  soilMat  = new THREE.MeshStandardMaterial({ color:0x3b2a1e, roughness:1 });
+  metalMat = new THREE.MeshStandardMaterial({ color:0xb9bdc0, metalness:0.8, roughness:0.35 });
+  leafMat  = new THREE.MeshStandardMaterial({ color:0x5f8f3a, roughness:0.8, flatShading:true });
+  model = new THREE.Group(); scene.add(model);
+  applyTheme();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', ()=>{ applyTheme(); needs = true; });
+  new ResizeObserver(resize).observe(stage); resize();
+  $('reset').addEventListener('click', ()=>{ frame(true); });
+  requestAnimationFrame(loop);
+} else {
+  $('nogl').style.display = 'grid'; $('reset').style.display = 'none'; $('hint').style.display = 'none';
+}
+
+function applyTheme(){ scene.background = new THREE.Color(cssVar('--scene')||'#EEF0E8'); ground.material.color.set(cssVar('--ground')||'#DCD8CB'); }
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w||!h) return;
+  renderer.setSize(w, h, false); camera.aspect = w/h; camera.fov = w/h < 0.9 ? 48 : 36; camera.updateProjectionMatrix(); needs = true;
+}
+function frame(force){
+  const L = state.L/100, W = state.W/100, H = hgt(state) + (state.adds.has('wheels')&&calc().wheelsOk?0.08:0);
+  const r = Math.max(L, W*1.3, H*1.6), dist = r*2.25;
+  const dir = (force || !frame.done) ? new THREE.Vector3(1.05, 0.85, 1.45).normalize() : camera.position.clone().sub(controls.target).normalize();
+  controls.target.set(0, H*0.45, 0);
+  camera.position.copy(controls.target).addScaledVector(dir, dist); frame.done = true;
+  controls.update(); needs = true;
+}
+function clearGroup(g){ g.traverse(o=>{ if (o.geometry) o.geometry.dispose(); }); g.clear(); }
+function box(w,h,d,mat){ const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat); m.castShadow = true; m.receiveShadow = true; return m; }
+
+function build(animate){
+  clearGroup(model);
+  const c = calc(), L = state.L/100, W = state.W/100, H = hgt(state);
+  const wood = OPTIONS.wood.find(o=>o.v===state.wood), col = OPTIONS.color.find(o=>o.v===state.color);
+  const tone = new THREE.Color(wood.hex); if (col.tint) tone.lerp(new THREE.Color(col.tint), 0.72);
+  woodMat.color.copy(tone); postMat.color.copy(tone).multiplyScalar(0.82);
+  const wheels = state.adds.has('wheels') && c.wheelsOk, base = wheels ? 0.08 : 0;
+  const boards = [];
+  for (let i=0;i<state.rows;i++){
+    const y = base + i*(BOARD_H+GAP) + BOARD_H/2;
+    [[L, T, 0,  W/2-T/2], [L, T, 0, -W/2+T/2]].forEach(([a,b,x,z])=>{ const m = box(a,BOARD_H,b,woodMat); m.position.set(x,y,z); boards.push(m); });
+    [[ L/2-T/2], [-L/2+T/2]].forEach(([x])=>{ const m = box(T,BOARD_H,W-2*T,woodMat); m.position.set(x,y,0); boards.push(m); });
+  }
+  boards.forEach(b=>{ b.userData.y = b.position.y; model.add(b); });
+  const top = base + state.rows*(BOARD_H+GAP) - GAP;
+  for (const sx of [-1,1]) for (const sz of [-1,1]){
+    const p = box(POST, top-base-0.01, POST, postMat); p.position.set(sx*(L/2-T-POST/2), base+(top-base)/2, sz*(W/2-T-POST/2)); model.add(p);
+  }
+  const soil = box(L-2*T-0.002, 0.02, W-2*T-0.002, soilMat); soil.position.y = top-0.04; soil.castShadow = false; model.add(soil);
+  // sałata — co ~25 cm
+  const nx = Math.max(1, Math.floor((L-2*T)/0.25)), nz = Math.max(1, Math.floor((W-2*T)/0.25));
+  for (let i=0;i<nx;i++) for (let j=0;j<nz;j++){
+    const g = new THREE.Mesh(new THREE.IcosahedronGeometry(0.065, 0), leafMat);
+    g.scale.set(1, 0.55, 1); g.rotation.y = (i*7+j*3)%6;
+    g.position.set(-(L-2*T)/2 + (i+0.5)*(L-2*T)/nx, top-0.01, -(W-2*T)/2 + (j+0.5)*(W-2*T)/nz);
+    g.castShadow = true; model.add(g);
+  }
+  if (wheels){
+    for (const sx of [-1,1]) for (const sz of [-1,1]){
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.032,0.022,24), new THREE.MeshStandardMaterial({ color:0x2b2b2b, roughness:0.6 }));
+      w.rotation.x = Math.PI/2; w.position.set(sx*(L/2-0.06), 0.032, sz*(W/2-0.06)); w.castShadow = true; model.add(w);
+      const fork = box(0.05, 0.05, 0.05, metalMat); fork.position.set(sx*(L/2-0.06), 0.055, sz*(W/2-0.06)); model.add(fork);
+    }
+    const plate = box(L-0.02, 0.018, W-0.02, postMat); plate.position.y = base-0.009; model.add(plate);
+  }
+  if (state.adds.has('slug')){
+    const yb = top-0.025, yl = top-0.003;
+    [[L+0.006, 0.05, 0.002, 0,  W/2+0.002], [L+0.006, 0.05, 0.002, 0, -W/2-0.002]].forEach(([a,b,d,x,z])=>{ const m = box(a,b,d,metalMat); m.position.set(x,yb,z); model.add(m); });
+    [[ L/2+0.002], [-L/2-0.002]].forEach(([x])=>{ const m = box(0.002,0.05,W+0.006,metalMat); m.position.set(x,yb,0); model.add(m); });
+    [[L+0.06, 0.002, 0.03, 0,  W/2+0.016], [L+0.06, 0.002, 0.03, 0, -W/2-0.016]].forEach(([a,b,d,x,z])=>{ const m = box(a,b,d,metalMat); m.position.set(x,yl,z); model.add(m); });
+    [[ L/2+0.016], [-L/2-0.016]].forEach(([x])=>{ const m = box(0.03,0.002,W+0.002,metalMat); m.position.set(x,yl,0); model.add(m); });
+  }
+  labelPts.L.set(0, 0.01, W/2+0.16); labelPts.W.set(L/2+0.16, 0.01, 0); labelPts.H.set(-L/2-0.1, base+(top-base)/2, W/2+0.02);
+  $('dimL').textContent = state.L+' cm'; $('dimW').textContent = state.W+' cm'; $('dimH').textContent = fmtCm(H*100);
+  frame(false);
+  if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){ anim = { t0: performance.now(), boards }; }
+}
+const labelPts = { L:new THREE.Vector3(), W:new THREE.Vector3(), H:new THREE.Vector3() };
+const tmp = new THREE.Vector3();
+function placeLabels(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  for (const k of ['L','W','H']){
+    tmp.copy(labelPts[k]).project(camera); const el = $('dim'+k);
+    const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
+    el.style.display = vis ? 'block' : 'none';
+    el.style.transform = `translate(${(tmp.x*0.5+0.5)*w}px, ${(-tmp.y*0.5+0.5)*h}px) translate(-50%,-50%)`;
+  }
+}
+function loop(now){
+  requestAnimationFrame(loop);
+  if (anim){
+    const n = anim.boards.length; let done = true;
+    anim.boards.forEach((b,i)=>{
+      const k = Math.min(1, Math.max(0, (now - anim.t0 - (i>>2)*110 - (i%4)*25)/380));
+      if (k<1) done = false;
+      const e = 1 - Math.pow(1-k, 3);
+      b.position.y = b.userData.y + (1-e)*0.45; b.visible = k>0;
+    });
+    needs = true; if (done) anim = null;
+  }
+  const moved = controls.update();
+  if (moved || needs){ renderer.render(scene, camera); placeLabels(); needs = false; }
+}
+
+update(true);
+
+/* ---------- zapytanie ---------- */
+function showMsg(t, ok){ const m = $('msg'); m.textContent = t; m.className = 'msg '+(ok?'ok':'err'); }
+$('form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const f = new FormData(e.target);
+  if (!f.get('name').trim()) return showMsg('Wpisz imię.', false);
+  if (!f.get('email').trim() && !f.get('phone').trim()) return showMsg('Podaj e-mail albo telefon, żebyśmy mogli odpowiedzieć.', false);
+  if (f.get('email').trim() && !/^\S+@\S+\.\S+$/.test(f.get('email').trim())) return showMsg('Sprawdź adres e-mail.', false);
+  if (!f.get('consent')) return showMsg('Zaznacz zgodę na kontakt.', false);
+  const c = calc();
+  window.__lastInquiry = { ...Object.fromEntries(f), config:{ ...state, adds:[...state.adds] }, calc:c };
+  showMsg(`Zapytanie gotowe: ${state.L} × ${state.W} cm, ${zl(c.gross)}. W wersji demonstracyjnej nic nie jest wysyłane — we wdrożeniu trafi na e-mail albo do arkusza Google, a klient dostanie ofertę PDF.`, true);
+});
+</script>
+</body>
+</html>
