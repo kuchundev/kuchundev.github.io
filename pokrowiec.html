@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Konfigurator pokrowca z segmentów — demo</title>
+<meta name="description" content="Projekt demonstracyjny: konfigurator pokrowca na wymiar złożonego z segmentów o różnych wysokościach, ze skosami i podglądem 2D na żywo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E9ECE8;
+  --panel:#F7F8F6;
+  --line:#CDD3CE;
+  --tarp:#283034;
+  --tarp-2:#59646A;
+  --fabric:#4E6A55;
+  --fabric-2:#5F7D66;
+  --thread:#E3B23C;
+  --error:#B2402E;
+  --ok:#2F6B45;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--tarp);font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.5}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.demo-note{background:var(--tarp);color:#E8ECEA;font-size:14px;padding:9px 0}
+.demo-note p{margin:0}
+.demo-note b{color:#fff;font-weight:600}
+
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:34px 0 18px;flex-wrap:wrap}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1.02;margin:0;max-width:18ch;letter-spacing:-.005em}
+.lead{margin:10px 0 0;color:var(--tarp-2);max-width:60ch}
+.lang{display:flex;border:1.5px solid var(--tarp);border-radius:8px;overflow:hidden}
+.lang button{background:transparent;border:0;padding:6px 12px;cursor:pointer;font-weight:600}
+.lang button[aria-pressed="true"]{background:var(--tarp);color:#fff}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:22px;align-items:start;padding-bottom:28px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--tarp-2)}
+.stage-head strong{font-family:"Barlow Semi Condensed",sans-serif;font-size:17px;color:var(--tarp);font-weight:600}
+svg.view{display:block;width:100%;height:auto}
+.top-view{border-top:1px dashed var(--line)}
+.dim{font-family:"Barlow Semi Condensed",sans-serif;font-size:var(--fs,16px);font-weight:600;fill:var(--tarp)}
+.dim-muted{fill:var(--tarp-2)}
+
+.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.totals div{padding:12px 16px;border-right:1px solid var(--line)}
+.totals div:last-child{border-right:0}
+.totals span{display:block;font-size:13px;color:var(--tarp-2)}
+.totals b{font-family:"Barlow Semi Condensed",sans-serif;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.cart-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.btn{border:2px solid var(--tarp);background:var(--tarp);color:#fff;border-radius:9px;padding:11px 18px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--tarp)}
+.status{font-size:14px;margin:0}
+.status.bad{color:var(--error)}
+.status.good{color:var(--ok)}
+
+aside.editor{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.field label{font-weight:600}
+.num{display:flex;align-items:center;gap:6px}
+.num input{width:78px;padding:7px 8px;border:1.5px solid var(--line);border-radius:7px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.num input[aria-invalid="true"]{border-color:var(--error)}
+.num small{color:var(--tarp-2)}
+ol.items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.items li{border:1.5px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+ol.items li.slope{background:repeating-linear-gradient(135deg,#fff 0 9px,#F3F5F2 9px 18px);border-style:dashed}
+ol.items li.has-error{border-color:var(--error)}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.item-name{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:17px;display:flex;align-items:center;gap:8px}
+.badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fabric);color:#fff;font-size:13px}
+li.slope .badge{background:transparent;color:var(--fabric);border:1.5px dashed var(--fabric)}
+.tools{display:flex;gap:4px}
+.tools button{width:32px;height:32px;border:1.5px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;line-height:1}
+.tools button:hover{border-color:var(--tarp)}
+.tools button:disabled{opacity:.35;cursor:not-allowed}
+.item-fields{display:flex;flex-wrap:wrap;gap:8px 16px}
+.item-fields label{font-size:14px;color:var(--tarp-2);display:flex;align-items:center;gap:6px}
+.auto{font-size:14px;color:var(--tarp-2)}
+.item-err{color:var(--error);font-size:13px;margin:6px 0 0}
+.add{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.add .btn{flex:1;padding:9px 12px}
+
+section.payload{padding:0 0 26px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;word-break:break-word;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0 0;max-height:340px;overflow:auto}
+.order-lines{margin:12px 0 0;padding-left:18px}
+
+section.how{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:26px 0 40px;border-top:1px solid var(--line)}
+section.how h2{font-family:"Barlow Semi Condensed",sans-serif;font-size:24px;line-height:1.1;margin:0}
+section.how ul{margin:0;padding-left:18px;max-width:70ch}
+section.how li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--tarp-2)}
+footer a{color:var(--fabric)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  section.how{grid-template-columns:1fr;gap:10px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .stage-head span[data-i18n="scale"]{display:none}
+  .totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .totals div:nth-child(2){border-right:0}
+  .totals div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .cart-row .btn{width:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .shape{transition:d .25s ease}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-note"><div class="wrap"><p><b>Projekt demonstracyjny</b> (kuchun.dev) — przykład konfiguratora do sklepu WooCommerce z pokrowcami na wymiar. Marka, ceny i limity wymiarów są przykładowe.</p></div></div>
+
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1 data-i18n="title">Pokrowiec z segmentów na wymiar</h1>
+      <p class="lead" data-i18n="lead">Zbuduj kształt z segmentów o różnych wysokościach, połącz je skosami i od razu zobacz, jak będzie wyglądał pokrowiec.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Język">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="stage" aria-labelledby="preview-title">
+      <div class="stage-head"><strong id="preview-title" data-i18n="side">Widok z boku</strong><span data-i18n="scale">Podgląd w skali, wymiary w cm</span></div>
+      <svg class="view" id="side" viewBox="0 0 900 380" role="img" aria-label="Podgląd pokrowca z boku"></svg>
+      <div class="stage-head top-view"><strong data-i18n="top">Widok z góry</strong><span id="depth-label"></span></div>
+      <svg class="view" id="plan" viewBox="0 0 900 150" role="img" aria-label="Podgląd pokrowca z góry"></svg>
+      <div class="totals">
+        <div><span data-i18n="tLen">Długość całkowita</span><b id="t-len">—</b></div>
+        <div><span data-i18n="tH">Najwyższy punkt</span><b id="t-h">—</b></div>
+        <div><span data-i18n="tArea">Materiał</span><b id="t-area">—</b></div>
+        <div><span data-i18n="tPrice">Cena (przykład)</span><b id="t-price">—</b></div>
+      </div>
+      <div class="cart-row">
+        <button class="btn" id="add-cart" type="button" data-i18n="cart">Dodaj do koszyka</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="editor" aria-labelledby="editor-title">
+      <div class="field">
+        <label for="depth" id="editor-title" data-i18n="depth">Głębokość (wspólna)</label>
+        <span class="num"><input id="depth" type="number" inputmode="numeric" min="20" max="150" step="1" value="70"><small>cm</small></span>
+      </div>
+      <ol class="items" id="items"></ol>
+      <div class="add">
+        <button class="btn ghost" type="button" id="add-seg" data-i18n="addSeg">Dodaj segment</button>
+        <button class="btn ghost" type="button" id="add-slope" data-i18n="addSlope">Dodaj skos</button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="payload">
+    <details id="payload-box">
+      <summary data-i18n="payload">Co trafi do zamówienia</summary>
+      <ul class="order-lines" id="order-lines"></ul>
+      <pre id="payload"></pre>
+    </details>
+  </section>
+
+  <section class="how">
+    <h2>Jak to działa w sklepie</h2>
+    <ul>
+      <li>Konfigurator to blok na karcie produktu WooCommerce, napisany w czystym JavaScripcie (bez ciężkich bibliotek), więc nie spowalnia strony.</li>
+      <li>Wymiary i kolejność segmentów trafiają do koszyka i zamówienia jako dane pozycji — widać je w panelu zamówienia, w e-mailu i na dokumencie dla produkcji, razem z rysunkiem SVG.</li>
+      <li>Cena jest liczona po stronie serwera z tych samych wzorów co w przeglądarce, więc klient nie może jej zmienić. Istniejące opcje z Product Add-Ons (kolor, zamki, oczka) działają dalej obok konfiguratora.</li>
+      <li>Limity wymiarów, maksymalny kąt skosu i stawki są ustawieniami w panelu, a teksty — w plikach tłumaczeń, tak jak reszta sklepu w 7 językach.</li>
+    </ul>
+  </section>
+
+  <footer>Hleb · kuchun.dev — projekt demonstracyjny. Inne projekty: <a href="https://kuchundev.github.io">kuchundev.github.io</a></footer>
+</main>
+
+<script>
+(function(){
+  const LIMITS={segL:[10,300],segH:[10,200],slopeL:[10,150],depth:[20,150],total:600,maxItems:12,maxAngle:70};
+  const RATE={base:29,perM2:18};
+
+  const T={
+    pl:{title:"Pokrowiec z segmentów na wymiar",lead:"Zbuduj kształt z segmentów o różnych wysokościach, połącz je skosami i od razu zobacz, jak będzie wyglądał pokrowiec.",side:"Widok z boku",scale:"Podgląd w skali, wymiary w cm",top:"Widok z góry",tLen:"Długość całkowita",tH:"Najwyższy punkt",tArea:"Materiał",tPrice:"Cena (przykład)",cart:"Dodaj do koszyka",depth:"Głębokość (wspólna)",addSeg:"Dodaj segment",addSlope:"Dodaj skos",payload:"Co trafi do zamówienia",seg:"Segment",slope:"Skos",len:"Długość",height:"Wysokość",autoH:"wysokość dopasowana: {a} → {b} cm",up:"Przesuń wyżej",down:"Przesuń niżej",del:"Usuń",depthLbl:"głębokość {d} cm",
+      eFirst:"Skos nie może być na początku ani na końcu — dodaj segment po obu stronach.",eTwo:"Dwa skosy obok siebie — rozdziel je segmentem.",eSame:"Sąsiednie segmenty mają tę samą wysokość — skos nie jest potrzebny.",eSteep:"Skos jest zbyt stromy ({g}°). Minimalna długość: {m} cm.",eRange:"Dozwolone: {a}–{b} cm.",eTotal:"Długość całkowita przekracza {m} cm.",eMax:"Maksymalnie {m} elementów.",eNone:"Dodaj przynajmniej jeden segment.",
+      ok:"Gotowe — konfiguracja trafiła do koszyka (demo).",fix:"Popraw zaznaczone elementy, żeby dodać do koszyka.",line:"{n}. {t}: {l} × {h} cm",lineS:"{n}. Skos: {l} cm ({a} → {b} cm)"},
+    de:{title:"Abdeckung aus Segmenten nach Maß",lead:"Stellen Sie die Form aus Segmenten mit unterschiedlichen Höhen zusammen, verbinden Sie sie mit Schrägen und sehen Sie die Abdeckung sofort.",side:"Seitenansicht",scale:"Maßstabsgetreue Vorschau, Maße in cm",top:"Draufsicht",tLen:"Gesamtlänge",tH:"Höchster Punkt",tArea:"Material",tPrice:"Preis (Beispiel)",cart:"In den Warenkorb",depth:"Tiefe (gemeinsam)",addSeg:"Segment hinzufügen",addSlope:"Schräge hinzufügen",payload:"Was in die Bestellung übernommen wird",seg:"Segment",slope:"Schräge",len:"Länge",height:"Höhe",autoH:"Höhe angepasst: {a} → {b} cm",up:"Nach oben",down:"Nach unten",del:"Entfernen",depthLbl:"Tiefe {d} cm",
+      eFirst:"Eine Schräge darf nicht am Anfang oder Ende stehen — fügen Sie auf beiden Seiten ein Segment hinzu.",eTwo:"Zwei Schrägen nebeneinander — trennen Sie sie durch ein Segment.",eSame:"Die benachbarten Segmente sind gleich hoch — die Schräge ist nicht nötig.",eSteep:"Die Schräge ist zu steil ({g}°). Mindestlänge: {m} cm.",eRange:"Erlaubt: {a}–{b} cm.",eTotal:"Die Gesamtlänge überschreitet {m} cm.",eMax:"Maximal {m} Elemente.",eNone:"Fügen Sie mindestens ein Segment hinzu.",
+      ok:"Fertig — die Konfiguration liegt im Warenkorb (Demo).",fix:"Korrigieren Sie die markierten Elemente, um fortzufahren.",line:"{n}. {t}: {l} × {h} cm",lineS:"{n}. Schräge: {l} cm ({a} → {b} cm)"},
+    en:{title:"Segmented cover made to measure",lead:"Build the shape from segments of different heights, join them with slopes and see the cover right away.",side:"Side view",scale:"Preview to scale, dimensions in cm",top:"Top view",tLen:"Total length",tH:"Highest point",tArea:"Fabric",tPrice:"Price (example)",cart:"Add to cart",depth:"Depth (shared)",addSeg:"Add segment",addSlope:"Add slope",payload:"What goes into the order",seg:"Segment",slope:"Slope",len:"Length",height:"Height",autoH:"height matched: {a} → {b} cm",up:"Move up",down:"Move down",del:"Remove",depthLbl:"depth {d} cm",
+      eFirst:"A slope can't be first or last — add a segment on both sides.",eTwo:"Two slopes next to each other — put a segment between them.",eSame:"The neighbouring segments have the same height — no slope is needed.",eSteep:"The slope is too steep ({g}°). Minimum length: {m} cm.",eRange:"Allowed: {a}–{b} cm.",eTotal:"Total length is over {m} cm.",eMax:"Up to {m} elements.",eNone:"Add at least one segment.",
+      ok:"Done — the configuration is in the cart (demo).",fix:"Fix the marked elements to add to cart.",line:"{n}. {t}: {l} × {h} cm",lineS:"{n}. Slope: {l} cm ({a} → {b} cm)"}
+  };
+  let lang='pl';
+  const t=(k,v)=>{let s=(T[lang][k]||T.pl[k]||k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s;};
+  const fmt=n=>Number(n).toLocaleString(lang==='en'?'en-GB':lang==='de'?'de-DE':'pl-PL',{maximumFractionDigits:2});
+
+  let uid=0;
+  const S={depth:70,items:[
+    {id:++uid,type:'seg',L:150,H:95},
+    {id:++uid,type:'slope',L:35},
+    {id:++uid,type:'seg',L:120,H:60},
+    {id:++uid,type:'seg',L:60,H:60}
+  ]};
+
+  const $=s=>document.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const el=(n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;};
+
+  function neighbourSeg(i,dir){let j=i+dir;while(j>=0&&j<S.items.length){if(S.items[j].type==='seg')return S.items[j];j+=dir;}return null;}
+
+  function validate(){
+    const errs={};const global=[];
+    const add=(id,m)=>{(errs[id]=errs[id]||[]).push(m);};
+    const it=S.items;
+    if(!it.some(x=>x.type==='seg'))global.push(t('eNone'));
+    if(it.length>LIMITS.maxItems)global.push(t('eMax',{m:LIMITS.maxItems}));
+    it.forEach((x,i)=>{
+      if(x.type==='seg'){
+        if(!(x.L>=LIMITS.segL[0]&&x.L<=LIMITS.segL[1]))add(x.id,t('len')+': '+t('eRange',{a:LIMITS.segL[0],b:LIMITS.segL[1]}));
+        if(!(x.H>=LIMITS.segH[0]&&x.H<=LIMITS.segH[1]))add(x.id,t('height')+': '+t('eRange',{a:LIMITS.segH[0],b:LIMITS.segH[1]}));
+      }else{
+        if(!(x.L>=LIMITS.slopeL[0]&&x.L<=LIMITS.slopeL[1]))add(x.id,t('len')+': '+t('eRange',{a:LIMITS.slopeL[0],b:LIMITS.slopeL[1]}));
+        if(i===0||i===it.length-1){add(x.id,t('eFirst'));return;}
+        if(it[i-1].type==='slope'||it[i+1].type==='slope'){add(x.id,t('eTwo'));return;}
+        const a=it[i-1].H,b=it[i+1].H;
+        if(a===b){add(x.id,t('eSame'));return;}
+        const deg=Math.atan(Math.abs(a-b)/x.L)*180/Math.PI;
+        if(deg>LIMITS.maxAngle){const m=Math.ceil(Math.abs(a-b)/Math.tan(LIMITS.maxAngle*Math.PI/180));add(x.id,t('eSteep',{g:Math.round(deg),m}));}
+      }
+    });
+    const total=it.reduce((s,x)=>s+(+x.L||0),0);
+    if(total>LIMITS.total)global.push(t('eTotal',{m:LIMITS.total}));
+    if(!(S.depth>=LIMITS.depth[0]&&S.depth<=LIMITS.depth[1]))global.push(t('depth')+': '+t('eRange',{a:LIMITS.depth[0],b:LIMITS.depth[1]}));
+    return {errs,global,ok:!global.length&&!Object.keys(errs).length};
+  }
+
+  // profile: list of top points (x,h) from left to right
+  function profile(){
+    const pts=[];let x=0;
+    S.items.forEach((it,i)=>{
+      if(it.type==='seg'){pts.push([x,it.H]);x+=it.L;pts.push([x,it.H]);}
+      else{const a=(neighbourSeg(i,-1)||{H:0}).H,b=(neighbourSeg(i,1)||{H:a}).H;if(!pts.length)pts.push([x,a]);x+=it.L;pts.push([x,b]);}
+    });
+    return {pts,total:x};
+  }
+
+  function metrics(){
+    const {pts,total}=profile();const D=S.depth;
+    let area2=0,top=0;
+    for(let i=0;i<pts.length-1;i++){const [x1,h1]=pts[i],[x2,h2]=pts[i+1];area2+=(x2-x1)*(h1+h2)/2;top+=Math.hypot(x2-x1,h2-h1);}
+    const ends=pts.length?D*(pts[0][1]+pts[pts.length-1][1]):0;
+    const cm2=2*area2+top*D+ends;
+    const m2=cm2/10000;
+    const maxH=pts.reduce((m,p)=>Math.max(m,p[1]),0);
+    const price=RATE.base+m2*RATE.perM2;
+    return {total,maxH,m2,price,pts};
+  }
+
+  function drawSide(v){
+    const svg=$('#side');svg.replaceChildren();
+    const narrow=svg.clientWidth&&svg.clientWidth<640;
+    const FS=narrow?22:16;
+    const W=narrow?560:900,padL=narrow?28:60,padR=narrow?28:40,padT=FS*2.6,padB=Math.round(FS*5.4);
+    const {pts,total,maxH}=metrics();
+    if(!pts.length||total<=0)return;
+    const sc=Math.min((W-padL-padR)/total,(narrow?300:290)/Math.max(maxH,1));
+    const H=Math.round(padT+Math.max(maxH,1)*sc+padB);
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.setProperty('--fs',FS+'px');
+    const ox=padL+((W-padL-padR)-total*sc)/2, gy=H-padB;
+    const X=x=>ox+x*sc, Y=h=>gy-h*sc;
+    // ground
+    svg.append(el('line',{x1:20,y1:gy,x2:W-20,y2:gy,stroke:'#59646A','stroke-width':1.5}));
+    const hatch=el('g',{stroke:'#B9C1BC','stroke-width':1});
+    for(let gx=24;gx<W-20;gx+=14)hatch.append(el('line',{x1:gx,y1:gy+1,x2:gx-8,y2:gy+9}));
+    svg.append(hatch);
+    // shape
+    let d='M'+X(0)+' '+gy;pts.forEach(p=>{d+=' L'+X(p[0])+' '+Y(p[1]);});d+=' L'+X(total)+' '+gy+' Z';
+    svg.append(el('path',{d,class:'shape',fill:'#4E6A55',stroke:'#283034','stroke-width':3,'stroke-linejoin':'round'}));
+    // stitching just inside the outline
+    let ds='M'+(X(0)+6)+' '+(gy-6);pts.forEach((p,i)=>{const xx=i===0?X(p[0])+6:(i===pts.length-1?X(p[0])-6:X(p[0]));ds+=' L'+xx+' '+(Y(p[1])+6);});ds+=' L'+(X(total)-6)+' '+(gy-6);
+    svg.append(el('path',{d:ds,fill:'none',stroke:'#E3B23C','stroke-width':1.6,'stroke-dasharray':'7 5','stroke-linejoin':'round'}));
+    // hem eyelets
+    const n=Math.max(2,Math.round(total/45));
+    for(let i=0;i<=n;i++){const ex=X(total*i/n)+(i===0?10:i===n?-10:0);svg.append(el('circle',{cx:ex,cy:gy-12,r:3.6,fill:'#E9ECE8',stroke:'#283034','stroke-width':1.4}));}
+    // segment dividers + length dims
+    let x=0;const dimY=gy+FS*2.9;
+    S.items.forEach((it,i)=>{
+      const x2=x+(+it.L||0);
+      if(i>0)svg.append(el('line',{x1:X(x),y1:gy,x2:X(x),y2:Y(Math.min(pts.find(p=>p[0]>=x)?.[1]??0, 9999)),stroke:'#283034','stroke-opacity':.35,'stroke-width':1,'stroke-dasharray':'2 4'}));
+      svg.append(el('line',{x1:X(x),y1:dimY,x2:X(x2),y2:dimY,stroke:'#283034','stroke-width':1}));
+      [x,x2].forEach(xx=>svg.append(el('line',{x1:X(xx),y1:dimY-6,x2:X(xx),y2:dimY+6,stroke:'#283034','stroke-width':1})));
+      const cls=it.type==='slope'?'dim dim-muted':'dim';
+      if((x2-x)*sc>FS*1.7)svg.append(el('text',{x:(X(x)+X(x2))/2,y:dimY-7,'text-anchor':'middle',class:cls},fmt(it.L)));
+      if(it.type==='seg'&&(x2-x)*sc>FS*1.9){svg.append(el('text',{x:(X(x)+X(x2))/2,y:Y(it.H)-12,'text-anchor':'middle',class:'dim'},fmt(it.H)));}
+      const badge=el('text',{x:(X(x)+X(x2))/2,y:gy+FS*1.35,'text-anchor':'middle',class:'dim dim-muted'},it.type==='seg'?String(v.segNo[it.id]):'↗');
+      if((x2-x)*sc>FS*1.1)svg.append(badge);
+      x=x2;
+    });
+    // total
+    const ty=dimY+FS*1.6;
+    svg.append(el('text',{x:(X(0)+X(total))/2,y:ty,'text-anchor':'middle',class:'dim'},'Σ '+fmt(total)+' cm'));
+  }
+
+  function drawPlan(v){
+    const svg=$('#plan');svg.replaceChildren();
+    const narrow=svg.clientWidth&&svg.clientWidth<640;
+    const W=narrow?560:900,H=narrow?170:150,padX=narrow?44:60,padY=26;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.setProperty('--fs',narrow?'22px':'16px');
+    const {total}=metrics();if(total<=0)return;
+    const sc=Math.min((W-2*padX)/total,(H-2*padY)/S.depth);
+    const w=total*sc,h=S.depth*sc,ox=(W-w)/2,oy=(H-h)/2;
+    svg.append(el('rect',{x:ox,y:oy,width:w,height:h,rx:3,fill:'#5F7D66',stroke:'#283034','stroke-width':2.5}));
+    svg.append(el('rect',{x:ox+5,y:oy+5,width:Math.max(0,w-10),height:Math.max(0,h-10),fill:'none',stroke:'#E3B23C','stroke-width':1.4,'stroke-dasharray':'7 5'}));
+    let x=0;S.items.forEach((it,i)=>{if(i>0)svg.append(el('line',{x1:ox+x*sc,y1:oy,x2:ox+x*sc,y2:oy+h,stroke:'#283034','stroke-opacity':.45,'stroke-dasharray':it.type==='slope'||S.items[i-1].type==='slope'?'4 4':'none'}));x+=+it.L||0;});
+    svg.append(el('text',{x:ox-10,y:oy+h/2+4,'text-anchor':'end',class:'dim'},fmt(S.depth)));
+    $('#depth-label').textContent=t('depthLbl',{d:fmt(S.depth)});
+  }
+
+  function renderList(v){
+    const ol=$('#items');ol.replaceChildren();
+    S.items.forEach((it,i)=>{
+      const li=document.createElement('li');li.className=it.type==='slope'?'slope':'seg';
+      if(v.errs[it.id])li.classList.add('has-error');
+      const name=it.type==='seg'?t('seg')+' '+v.segNo[it.id]:t('slope');
+      const head=document.createElement('div');head.className='item-head';
+      head.innerHTML='<span class="item-name"><span class="badge" aria-hidden="true">'+(it.type==='seg'?v.segNo[it.id]:'↗')+'</span></span><span class="tools"></span>';
+      head.querySelector('.item-name').append(document.createTextNode(name));
+      const tools=head.querySelector('.tools');
+      [['↑',t('up'),()=>move(i,-1),i===0],['↓',t('down'),()=>move(i,1),i===S.items.length-1],['×',t('del'),()=>remove(i),false]].forEach(([s,lab,fn,dis])=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.setAttribute('aria-label',lab+': '+name);b.title=lab;b.disabled=dis;b.addEventListener('click',fn);tools.append(b);});
+      li.append(head);
+      const f=document.createElement('div');f.className='item-fields';
+      const numField=(label,key,min,max)=>{const lab=document.createElement('label');const inp=document.createElement('input');inp.type='number';inp.inputMode='numeric';inp.min=min;inp.max=max;inp.step=1;inp.value=it[key];inp.setAttribute('aria-label',name+' — '+label);
+        inp.addEventListener('input',()=>{it[key]=inp.value===''?NaN:Number(inp.value);update(false);});
+        inp.addEventListener('change',()=>update(true));
+        const v2=validateField(it,key);if(!v2)inp.setAttribute('aria-invalid','true');
+        lab.append(document.createTextNode(label));const span=document.createElement('span');span.className='num';span.append(inp);const sm=document.createElement('small');sm.textContent='cm';span.append(sm);lab.append(span);return lab;};
+      if(it.type==='seg'){f.append(numField(t('len'),'L',LIMITS.segL[0],LIMITS.segL[1]));f.append(numField(t('height'),'H',LIMITS.segH[0],LIMITS.segH[1]));}
+      else{f.append(numField(t('len'),'L',LIMITS.slopeL[0],LIMITS.slopeL[1]));const a=neighbourSeg(i,-1),b=neighbourSeg(i,1);const s=document.createElement('span');s.className='auto';s.textContent=t('autoH',{a:a?fmt(a.H):'—',b:b?fmt(b.H):'—'});f.append(s);}
+      li.append(f);
+      (v.errs[it.id]||[]).forEach(m=>{const p=document.createElement('p');p.className='item-err';p.textContent=m;li.append(p);});
+      ol.append(li);
+    });
+  }
+  function validateField(it,key){const r=it.type==='seg'?(key==='L'?LIMITS.segL:LIMITS.segH):LIMITS.slopeL;return it[key]>=r[0]&&it[key]<=r[1];}
+
+  function orderLines(){
+    let n=0,seg=0;return S.items.map((it,i)=>{n++;if(it.type==='seg'){seg++;return t('line',{n,t:t('seg')+' '+seg,l:fmt(it.L),h:fmt(it.H)});}const a=neighbourSeg(i,-1),b=neighbourSeg(i,1);return t('lineS',{n,l:fmt(it.L),a:a?fmt(a.H):'—',b:b?fmt(b.H):'—'});});
+  }
+
+  function payload(m){
+    let seg=0;
+    return {product_id:"demo-segment-cover",config_version:1,unit:"cm",depth:S.depth,
+      elements:S.items.map((it,i)=>it.type==='seg'?{type:"segment",no:++seg,length:it.L,height:it.H}:{type:"slope",length:it.L,height_from:(neighbourSeg(i,-1)||{}).H,height_to:(neighbourSeg(i,1)||{}).H}),
+      total_length:m.total,max_height:m.maxH,fabric_m2:Math.round(m.m2*100)/100,price_eur_example:Math.round(m.price*100)/100,lang};
+  }
+
+  function update(full){
+    const v=validate();
+    const segNo={};let n=0;S.items.forEach(it=>{if(it.type==='seg')segNo[it.id]=++n;});v.segNo=segNo;
+    const m=metrics();
+    drawSide(v);drawPlan(v);
+    if(full!==false)renderList(v);
+    else{ // keep focus while typing: only refresh error states
+      document.querySelectorAll('#items li').forEach((li,i)=>{const it=S.items[i];li.classList.toggle('has-error',!!v.errs[it.id]);li.querySelectorAll('.item-err').forEach(p=>p.remove());(v.errs[it.id]||[]).forEach(msg=>{const p=document.createElement('p');p.className='item-err';p.textContent=msg;li.append(p);});
+        const auto=li.querySelector('.auto');if(auto){const a=neighbourSeg(i,-1),b=neighbourSeg(i,1);auto.textContent=t('autoH',{a:a?fmt(a.H):'—',b:b?fmt(b.H):'—'});}
+        li.querySelectorAll('input').forEach((inp,k)=>{const key=it.type==='seg'?(k===0?'L':'H'):'L';inp.toggleAttribute('aria-invalid',!validateField(it,key));if(!validateField(it,key))inp.setAttribute('aria-invalid','true');});});
+    }
+    $('#t-len').textContent=fmt(m.total)+' cm';
+    $('#t-h').textContent=fmt(m.maxH)+' cm';
+    $('#t-area').textContent=fmt(Math.round(m.m2*100)/100)+' m²';
+    $('#t-price').textContent=v.ok?fmt(Math.round(m.price))+' €':'—';
+    const st=$('#status');const btn=$('#add-cart');
+    btn.disabled=!v.ok;
+    if(!v.ok){st.className='status bad';st.textContent=(v.global[0]||t('fix'));}
+    else if(st.dataset.added!=='1'){st.className='status';st.textContent='';}
+    $('#depth').toggleAttribute('aria-invalid',!(S.depth>=LIMITS.depth[0]&&S.depth<=LIMITS.depth[1]));
+    const ul=$('#order-lines');ul.replaceChildren(...orderLines().map(s=>{const li=document.createElement('li');li.textContent=s;return li;}));
+    $('#payload').textContent=JSON.stringify(payload(m),null,2);
+    st.dataset.added='0';
+  }
+
+  function move(i,dir){const j=i+dir;if(j<0||j>=S.items.length)return;[S.items[i],S.items[j]]=[S.items[j],S.items[i]];update(true);focusTool(j,dir<0?0:1);}
+  function remove(i){S.items.splice(i,1);update(true);const li=document.querySelectorAll('#items li')[Math.min(i,S.items.length-1)];(li?li.querySelector('input'):$('#add-seg')).focus();}
+  function focusTool(i,k){const li=document.querySelectorAll('#items li')[i];if(li){const b=li.querySelectorAll('.tools button')[k];(b&&!b.disabled?b:li.querySelector('input')).focus();}}
+
+  $('#add-seg').addEventListener('click',()=>{const last=[...S.items].reverse().find(x=>x.type==='seg');S.items.push({id:++uid,type:'seg',L:100,H:last?last.H:70});update(true);const lis=document.querySelectorAll('#items li');lis[lis.length-1].querySelector('input').focus();});
+  $('#add-slope').addEventListener('click',()=>{S.items.push({id:++uid,type:'slope',L:30});update(true);const lis=document.querySelectorAll('#items li');lis[lis.length-1].querySelector('input').focus();});
+  $('#depth').addEventListener('input',e=>{S.depth=e.target.value===''?NaN:Number(e.target.value);update(false);});
+  $('#add-cart').addEventListener('click',()=>{const v=validate();if(!v.ok)return;const st=$('#status');st.className='status good';st.textContent=t('ok');st.dataset.added='1';$('#payload-box').open=true;});
+
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;document.documentElement.lang=lang;document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n);});document.title=t('title')+' — demo';update(true);}));
+
+  let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>update(false),150);});
+  update(true);
+})();
+</script>
+</body>
+</html>
