@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SKALO — propozycja przekazu</title>
+<meta name="description" content="Szkic hasła, pierwszego ekranu i historii produktu dla SKALO. Propozycja przygotowana do oferty na Useme — nie jest to oficjalna strona SKALO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --steel:#E6EAEC;
+  --steel-2:#D5DBDF;
+  --ink:#1E262B;
+  --ink-2:#4A565E;
+  --paper:#FFFFFF;
+  --basil:#2E6A4E;
+  --basil-soft:#DCEBE2;
+  --yolk:#F3C64F;
+  --radius-frame:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--steel);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;font-size:17px;line-height:1.55}
+a{color:var(--basil)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yolk);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.note{background:var(--ink);color:#E9EEF0;font-size:14px;padding:10px 0}
+.note p{margin:0}
+.note strong{color:#fff}
+
+/* intro */
+.intro{padding:56px 0 28px}
+.intro h1{font-variation-settings:"wdth" 75;font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.01em;margin:0 0 16px;max-width:15ch}
+.intro p{max-width:62ch;color:var(--ink-2);margin:0}
+
+/* browser frame with the first-screen sketch */
+.frame{background:var(--paper);border-radius:var(--radius-frame);box-shadow:0 1px 0 var(--steel-2),0 18px 40px -24px rgba(30,38,43,.45);overflow:hidden;margin:28px 0 12px}
+.frame-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#F4F6F7;border-bottom:1px solid var(--steel-2);font-size:13px;color:var(--ink-2)}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:var(--steel-2);display:inline-block}
+.frame-bar span{margin-left:8px;background:#fff;border:1px solid var(--steel-2);border-radius:6px;padding:2px 10px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;padding:48px 44px 52px;align-items:center}
+.hero-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 44px 0;font-size:15px}
+.logo{font-variation-settings:"wdth" 70;font-weight:800;font-size:22px;letter-spacing:.02em}
+.hero-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;color:var(--ink-2)}
+.hero h2{font-variation-settings:"wdth" 72;font-weight:800;font-size:clamp(38px,5.4vw,64px);line-height:.98;letter-spacing:-.015em;margin:0 0 20px}
+.hero .lead{font-size:19px;max-width:44ch;margin:0 0 26px;color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.btn{display:inline-block;padding:14px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--ink)}
+.btn-primary{background:var(--basil);border-color:var(--basil);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink)}
+.micro{font-size:14px;color:var(--ink-2);max-width:46ch;margin:0}
+.proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:var(--ink-2)}
+.proof b{color:var(--ink);font-variation-settings:"wdth" 80}
+
+/* the kitchen-ticket comparison — the one memorable element */
+.ticket{position:relative;background:#FFFEFA;color:var(--ink);padding:26px 22px 22px;font-variation-settings:"wdth" 80;font-size:14px;line-height:1.35;filter:drop-shadow(0 10px 18px rgba(30,38,43,.18));transform:rotate(1.2deg);
+  -webkit-mask:radial-gradient(circle 6px at 50% 0,#0000 98%,#000) 0 0/16px 51% repeat-x,radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 100%/16px 51% repeat-x;
+          mask:radial-gradient(circle 6px at 50% 0,#0000 98%,#000) 0 0/16px 51% repeat-x,radial-gradient(circle 6px at 50% 100%,#0000 98%,#000) 0 100%/16px 51% repeat-x}
+.ticket-head{display:flex;justify-content:space-between;border-bottom:1px dashed #9AA6AD;padding-bottom:10px;margin-bottom:10px}
+.ticket-head b{font-size:15px}
+.ticket table{width:100%;border-collapse:collapse}
+.ticket th{font-weight:600;text-align:right;color:var(--ink-2);font-size:12px;padding:0 0 6px}
+.ticket th:first-child{text-align:left}
+.ticket td{padding:7px 0 7px 6px;text-align:right;border-bottom:1px dotted #C7CFD3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ticket td:first-child{text-align:left;padding:7px 8px 7px 0;white-space:normal}
+.ticket td.best{font-weight:800;color:var(--basil)}
+.ticket td.best::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--basil);margin-right:5px;vertical-align:1px}
+.ticket .sum{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px}
+.ticket .sum span:last-child{white-space:nowrap}
+.ticket .sum.save{margin-top:6px;background:var(--yolk);padding:6px 8px;font-weight:800;font-size:15px}
+.ticket small{display:block;margin-top:10px;color:var(--ink-2);font-size:12px}
+
+.caption{font-size:14px;color:var(--ink-2);margin:0 0 56px}
+
+/* text sections */
+section.block{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:44px 0;border-top:1px solid var(--steel-2)}
+section.block h3{font-variation-settings:"wdth" 78;font-weight:800;font-size:26px;line-height:1.1;margin:0}
+section.block .side{color:var(--ink-2);font-size:14px;margin-top:10px}
+.body{max-width:66ch}
+.body p{margin:0 0 14px}
+.claims{display:grid;gap:14px}
+.claim{background:var(--paper);border-radius:10px;padding:18px 20px}
+.claim p.big{font-variation-settings:"wdth" 75;font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.05;margin:0 0 6px}
+.claim p.meta{margin:0;font-size:14px;color:var(--ink-2)}
+.claim.main{outline:3px solid var(--basil)}
+.sentence{font-size:20px;line-height:1.45;background:var(--basil-soft);border-radius:10px;padding:18px 20px;margin:0}
+.story p:first-child::first-line{font-weight:700}
+ol.structure{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.structure li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--steel-2)}
+ol.structure li::before{content:counter(s);font-variation-settings:"wdth" 70;font-weight:800;font-size:22px;color:var(--basil);line-height:1.1}
+ol.structure b{display:block}
+ol.structure span{color:var(--ink-2);font-size:15px}
+ul.today{margin:0;padding-left:20px}
+ul.today li{margin-bottom:10px}
+footer{border-top:1px solid var(--steel-2);padding:28px 0 48px;font-size:14px;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding:32px 22px 36px;gap:34px}
+  .hero-nav{padding:14px 22px 0}
+  .hero-nav ul{display:none}
+  .ticket{transform:none}
+  section.block{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:420px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .ticket{padding:24px 14px 18px;font-size:13px}
+  .btn{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ticket{animation:print .9s cubic-bezier(.2,.7,.2,1) .2s both}
+  @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+}
+</style>
+</head>
+<body>
+
+<div class="note"><div class="wrap"><p><strong>Propozycja dla SKALO</strong>, przygotowana przez Hleba (kuchun.dev) do oferty na Useme. To szkic koncepcji — nie jest to oficjalna strona SKALO. Liczby w nawiasach [ ] i ceny na bilecie są przykładowe, do podmiany na prawdziwe dane.</p></div></div>
+
+<main class="wrap">
+
+  <header class="intro">
+    <h1>SKALO zaczyna od ceny</h1>
+    <p>W ogłoszeniu piszą Państwo, że SKALO przy każdym zamówieniu porównuje setki dostawców, żeby lokal płacił najniższą cenę. To najmocniejsza obietnica, jaką macie — a dziś nie ma jej na stronie. Poniżej: jak mógłby wyglądać pierwszy ekran, który mówi to w kilka sekund.</p>
+  </header>
+
+  <div class="frame" role="img" aria-label="Szkic pierwszego ekranu strony skalo.pl">
+    <div class="frame-bar"><i></i><i></i><i></i><span>skalo.pl</span></div>
+    <div class="hero-nav">
+      <div class="logo">SKALO</div>
+      <ul><li>Jak to działa</li><li>Dla dostawców</li><li>Cennik</li><li>Zaloguj się</li></ul>
+    </div>
+    <div class="hero">
+      <div>
+        <h2>Zamawiasz jak zwykle. Płacisz najmniej.</h2>
+        <p class="lead">SKALO przy każdym zamówieniu porównuje ceny setek hurtowni i zamawia tam, gdzie najtaniej. Towar przychodzi jak zawsze, a faktura — jedna, na koniec miesiąca.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#pierwszy-ekran">Sprawdź, ile przepłacasz</a>
+          <a class="btn btn-ghost" href="#pierwszy-ekran">Umów 15-minutowe demo</a>
+        </div>
+        <p class="micro">Wyślij nam ostatnią fakturę od dostawcy. W ciągu 24 godzin pokażemy, ile ta sama lista kosztowałaby w SKALO.</p>
+        <div class="proof"><span><b>[X]</b> dostawców</span><span><b>[Y] tys.</b> produktów</span><span><b>[Z]</b> lokali już zamawia</span></div>
+      </div>
+
+      <div class="ticket" aria-hidden="true">
+        <div class="ticket-head"><b>Zamówienie na wtorek</b><span>Bistro, Warszawa</span></div>
+        <table>
+          <thead><tr><th>Produkt</th><th>Hurt. A</th><th>Hurt. B</th><th>Hurt. C</th></tr></thead>
+          <tbody>
+            <tr><td>Pomidory malinowe 5 kg</td><td>42,50</td><td class="best">39,90</td><td>44,00</td></tr>
+            <tr><td>Mąka typ 00, 25 kg</td><td>96,00</td><td>102,40</td><td class="best">91,80</td></tr>
+            <tr><td>Mozzarella fior di latte 3 kg</td><td>118,20</td><td class="best">109,50</td><td>112,00</td></tr>
+            <tr><td>Oliwa extra vergine 5 l</td><td>189,00</td><td class="best">176,40</td><td>181,90</td></tr>
+          </tbody>
+        </table>
+        <div class="sum"><span>Wszystko u stałego dostawcy (A)</span><span>445,70 zł</span></div>
+        <div class="sum save"><span>W SKALO, każda pozycja najtaniej</span><span>417,60 zł</span></div>
+        <small>Jedno zamówienie, jedna faktura. Ceny przykładowe.</small>
+      </div>
+    </div>
+  </div>
+  <p class="caption" id="pierwszy-ekran">Szkic pierwszego ekranu. Bilecik z kuchennej drukarki to element, który od razu pokazuje mechanizm: ta sama lista, trzy hurtownie, zaznaczona najniższa cena przy każdej pozycji.</p>
+
+  <section class="block">
+    <div><h3>Hasło</h3><p class="side">Do 70 znaków, jak w briefie. Pierwsze polecam.</p></div>
+    <div class="claims">
+      <div class="claim main"><p class="big">Zamawiasz jak zwykle. Płacisz najmniej.</p><p class="meta">39 znaków. Mówi, że nie trzeba zmieniać nawyków, i co się zyskuje.</p></div>
+      <div class="claim"><p class="big">Każda pozycja z listy — u najtańszego dostawcy.</p><p class="meta">46 znaków. Bardziej dosłowne, dobre do reklam i LinkedIna.</p></div>
+      <div class="claim"><p class="big">Ta sama lista zakupów. Niższy rachunek.</p><p class="meta">39 znaków. Mocne, gdy obok stoi przykład z bilecikiem.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div><h3>Jedno zdanie o SKALO</h3></div>
+    <div class="body">
+      <p class="sentence">SKALO to platforma zakupowa dla restauracji i hoteli: przy każdym zamówieniu porównuje ceny setek dostawców i tysięcy produktów, więc lokal zawsze kupuje najtaniej — i dostaje jedną fakturę na koniec miesiąca.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div><h3>Historia produktu</h3><p class="side">Problem, zmiana, rozwiązanie. Ok. 1700 znaków.</p></div>
+    <div class="body story">
+      <p>Poniedziałek, 6:40. Szef kuchni robi zamówienia na tydzień.</p>
+      <p>Trzy telefony, dwa maile, jedna wiadomość na WhatsAppie. Ceny pamięta z zeszłego tygodnia, więc zamawia tam, gdzie zawsze — tak jest szybciej. Kiedy kończy, menu jest gotowe, ale food cost już nie jest pod kontrolą: ta sama skrzynka pomidorów w trzech hurtowniach kosztuje trzy różne kwoty, a ceny zmieniają się co tydzień. Nikt nie ma czasu, żeby to sprawdzać przy każdym zamówieniu.</p>
+      <p>Na koniec miesiąca na biurku właściciela leży kilkanaście faktur od różnych dostawców. Księgowa wprowadza je ręcznie, a właściciel dopiero wtedy widzi, ile naprawdę kosztowała kuchnia. Za późno, żeby coś zmienić.</p>
+      <p>SKALO odwraca tę kolejność. Szef kuchni składa listę zakupów tak jak zawsze — z własnej listy albo z wyszukiwarki. SKALO w tym samym momencie sprawdza ceny setek dostawców i tysięcy produktów, a każdą pozycję zamawia tam, gdzie jest najtaniej. Towar przychodzi od tych samych hurtowni co dziś, tylko lepiej dobranych.</p>
+      <p>Zamiast kilkunastu faktur jest jedna, zbiorcza, na koniec miesiąca. Zamówienie trafia na magazyn jednym kliknięciem, a właściciel widzi koszty w trakcie miesiąca, nie po nim. Jeśli brakuje gotówki — termin płatności można przesunąć.</p>
+      <p>Szef kuchni oszczędza godzinę w poniedziałek rano. Właściciel — pieniądze przy każdym zamówieniu. A dział finansów sieci — kilkadziesiąt faktur miesięcznie.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div><h3>Struktura strony głównej</h3><p class="side">Kolejność sekcji od góry. W etapie 1 piszę teksty do każdej i robię makietę.</p></div>
+    <div class="body">
+      <ol class="structure">
+        <li><div><b>Pierwszy ekran</b><span>Hasło, jedno zdanie, „Sprawdź, ile przepłacasz” (wyślij fakturę → wynik w 24 h), bilecik z porównaniem.</span></div></li>
+        <li><div><b>Jak to działa</b><span>Trzy kroki: lista zakupów → SKALO porównuje ceny → dostawa i jedna faktura.</span></div></li>
+        <li><div><b>Ile oszczędzasz</b><span>Prawdziwy koszyk jednego lokalu przed i po SKALO — Wasze dane zamiast przykładowych.</span></div></li>
+        <li><div><b>Dla kogo</b><span>Osobno pojedynczy lokal (czas szefa kuchni, food cost) i sieć (kontrola zakupów w wielu punktach, jedna faktura dla finansów).</span></div></li>
+        <li><div><b>Co jeszcze dostajesz</b><span>Jedna faktura, odroczona płatność, wgranie na magazyn, panel kosztów, listy zakupowe.</span></div></li>
+        <li><div><b>Dla dostawców</b><span>Dwa zdania i link do osobnej strony: nowi klienci, natychmiastowa płatność.</span></div></li>
+        <li><div><b>Cennik</b><span>Model prowizyjny lub abonament; pierwszy miesiąc za darmo.</span></div></li>
+        <li><div><b>Zaufanie</b><span>Założyciele, loga dostawców i lokali, 2–3 krótkie opinie z liczbami.</span></div></li>
+        <li><div><b>Kontakt</b><span>Konkretna osoba, telefon, „odpowiadamy w 24 h w dni robocze”.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div><h3>Co widzę dziś</h3><p class="side">Krótko, bez oceniania — to punkt wyjścia.</p></div>
+    <div class="body">
+      <ul class="today">
+        <li>Na skalo.pl pierwszy ekran to film z dźwiękiem, bez nagłówka i bez jednego zdania o tym, czym jest SKALO. Opis strony w Google jest po angielsku: „Bring your restaurant to the foodTECH system!”.</li>
+        <li>Na poznaj-nas.skalo.pl główny nagłówek to „Mniej strat, więcej zysku”, a dalej food cost, jedna faktura i finansowanie. Porównywania cen setek dostawców — najważniejszej obietnicy — nie ma nigdzie.</li>
+        <li>Teksty mieszają polski z angielskim („in real time”, „waste”, „SCM”) i mówią językiem systemu („zmniejszenie zapotrzebowania na kapitał ludzki”), a nie właściciela restauracji.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Hleb · kuchun.dev · szkic do oferty SKALO-B na Useme. Pozostałe projekty: <a href="https://kuchundev.github.io">kuchundev.github.io</a></footer>
+</main>
+</body>
+</html>
